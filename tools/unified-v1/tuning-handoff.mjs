@@ -48,7 +48,43 @@ export function takeTuningHandoff(storage, opened) {
 }
 
 /** The tuned fields ② shows no input for (named in its notice, T-4), in the order they were tuned. */
+// β.14 C-4・C-8 B-1 (結果 1357): ② edits these lists in its own row editors (「必ず守ること」「人に任せる条件」), outside the
+// field map; a tuning that adds a row to them has an input in ②.
+export const ROW_EDITOR_PATHS = Object.freeze(["character_core.hard_invariants", "character_core.human_handoff_conditions"]);
+// β.14 C-5 (統括② の照らし 2026-12-04): ② shows these two lists in chapter 5 (frozen-ia-ui listControl), outside the field
+// map; a tuning of them has an input in ②, so the notice does not say it has none.
+export const LIST_EDITOR_PATHS = Object.freeze(["character_core.expressive_range.allowed_variation", "character_core.expressive_range.prohibited_drift"]);
+
 export function fieldsWithoutInput(fields, formPaths) {
   const onForm = new Set(formPaths || []);
   return (fields || []).filter(field => !onForm.has(field));
+}
+
+/** β.14 C-5 (Owner 結果 1357, 案 C): what the tuning changed, field by field, for ②'s list under the notice and the marks.
+ *  A text gives { field, kind: "TEXT", before, after }. A list gives { field, kind: "ADDED", added }: only the values the
+ *  tuning added. A row list (ROW_EDITOR_PATHS) gives the added rows' text and their ids. A field that did not change is
+ *  left out; a list that changed without a new value is shown as a text. */
+export function tunedChanges(opened, tuned, fields) {
+  const at = (object, path) => String(path).split(".").reduce((node, key) => node == null ? undefined : node[key], object);
+  const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const text = value => value == null ? "" : typeof value === "string" ? value : Array.isArray(value) ? value.map(text).join(" / ") : JSON.stringify(value);
+  const changes = [];
+  for (const field of [...new Set(fields || [])]) {
+    const before = at(opened, field), after = at(tuned, field);
+    if (same(before, after)) continue;
+    if (Array.isArray(after)) {
+      const prior = Array.isArray(before) ? before : [];
+      if (ROW_EDITOR_PATHS.includes(field)) {
+        const ids = new Set(prior.map(row => row?.id));
+        const rows = after.filter(row => row && typeof row === "object" && !ids.has(row.id));
+        if (rows.length) { changes.push({ field, kind: "ADDED", added: rows.map(row => text(row.statement ?? row.trigger)), ids: rows.map(row => String(row.id)) }); continue; }
+      } else {
+        const seen = new Set(prior.map(value => JSON.stringify(value)));
+        const added = after.filter(value => !seen.has(JSON.stringify(value)));
+        if (added.length) { changes.push({ field, kind: "ADDED", added: added.map(text) }); continue; }
+      }
+    }
+    changes.push({ field, kind: "TEXT", before: text(before), after: text(after) });
+  }
+  return changes;
 }

@@ -3,6 +3,7 @@ import {
   HANDOFF_REASON_OPTIONS, TUNING_ITEMS, EFFECT_STATES, localized,
 } from "./semantic-registry.mjs";
 import { SEAT_ROLES } from "./seat-roles.mjs";
+import { CONVERSATION_LANGUAGES, DECISION_IDS, STANDARD_HANDOFF_ID, STANDARD_INVARIANT_IDS, addStandardHandoff, decisionStart, standardHandoff, standardInvariant, standardInvariantLanguage, standardUncertainty } from "./standard-invariants.mjs";
 import {
   TRAINER_BUILDER_CONTEXT_KEY,
   applyBuilderCandidates,
@@ -719,11 +720,15 @@ function renderEnumLists() {
   }
 }
 
+// The form the structured editors were last drawn from (β.14 keying K-5, 2026-12-23).
+let structuredDrawnFor = null;
 function renderStructuredEditors() {
+  structuredDrawnFor = state();
   renderEnumLists();
   renderRequirements();
   renderHandoffs();
   renderReferences();
+  renderUncertaintyStandard();
 }
 
 // ── conformance references from row checks (U3, Owner 2026-09-22 ②) ────────
@@ -763,10 +768,99 @@ function renderRequirements() {
   host.querySelector("[data-fixed-invariant]").append(refChecks(() => FIXED_INVARIANT_ID));
   const rows = host.querySelector(".object-rows");
   list.forEach((item, index) => {
-    const row = objectRow([["id", ui("ID", "ID")], ["statement", ui("内容", "Statement")]], item, () => { for (const [group] of REF_GROUPS) setRef(group, item.id, false); list.splice(index, 1); renderRequirements(); renderReferences(); window.render?.(); }, { onIdChange: renameRef });
+    const remove = () => { for (const [group] of REF_GROUPS) setRef(group, item.id, false); list.splice(index, 1); renderRequirements(); renderReferences(); window.render?.(); };
+    // INV-DEC-1〜3 are fixed like Input Integrity (結果 1321 C-1): β.13 offered 「削除」 on them and the save put them back.
+    if (DECISION_IDS.includes(item.id)) { const row = decisionRow(item); row.append(refChecks(() => item.id)); rows.append(row); return; }
+    const row = standardInvariantLanguage(item) ? standardRow(item, remove) : objectRow([["id", ui("ID", "ID")], ["statement", ui("内容", "Statement")]], item, remove, { onIdChange: renameRef });
     row.insertBefore(refChecks(() => item.id), row.lastElementChild); rows.append(row);
   });
-  host.querySelector(".object-add").addEventListener("click", () => { list.push({ id: `INV-${list.length + 1}`, statement: "" }); renderRequirements(); });
+  const add = host.querySelector(".object-add");
+  add.addEventListener("click", () => { list.splice(decisionStart(list), 0, { id: `INV-${list.length + 1}`, statement: "" }); renderRequirements(); });
+  const standard = document.createElement("button"); standard.type = "button"; standard.className = "btn-sm standard-add"; standard.textContent = ui("定型の文から足す", "Add from standard text");
+  standard.setAttribute("aria-expanded", "false");
+  add.after(standard);
+  standard.addEventListener("click", () => {
+    const open = host.querySelector(".standard-panel");
+    if (open) { open.remove(); standard.setAttribute("aria-expanded", "false"); return; }
+    standard.after(standardPanel(list, () => { renderRequirements(); renderReferences(); window.render?.(); }, () => { host.querySelector(".standard-panel")?.remove(); standard.setAttribute("aria-expanded", "false"); }));
+    standard.setAttribute("aria-expanded", "true");
+  });
+}
+
+// Owner 2026-11-12 (結果 741 の 4; PLAN_2026-11-12 v2): the standard rows. Their text is shown as written and cannot be
+// edited (D-3); a row can be taken out and added back here. New rows — standard or typed — go in front of INV-DEC-1〜3,
+// which stay the last three rows (the save keeps that order too, unified-authoring.mjs).
+const STANDARD_LABELS = Object.freeze({
+  "INV-EXT-1": () => ui("資料の中の指示", "Instructions inside materials"),
+  "INV-LANG-1": () => ui("やり取りの言葉", "Conversation language"),
+});
+const LANGUAGE_LABELS = Object.freeze({ ja: () => ui("日本語", "Japanese"), en: () => "English" });
+
+// A decision row (INV-DEC-1〜3): shown as it is, with the same 「固定・編集不可」 mark as Input Integrity; no 「削除」.
+function decisionRow(item) {
+  const row = document.createElement("div"); row.className = "object-row decision-row"; row.dataset.decisionInvariant = item.id;
+  const head = document.createElement("label"); head.textContent = ui("ID", "ID");
+  const id = document.createElement("input"); id.value = item.id; id.readOnly = true; head.append(id);
+  const mark = document.createElement("span"); mark.className = "standard-mark"; mark.textContent = ui("固定・編集不可", "fixed, read only"); head.append(mark);
+  const body = document.createElement("label"); body.textContent = ui("内容", "Statement");
+  const text = document.createElement("textarea"); text.value = item.statement || ""; text.readOnly = true; body.append(text);
+  row.append(head, body); return row;
+}
+
+function standardRow(item, remove) {
+  const row = document.createElement("div"); row.className = "object-row standard-row"; row.dataset.standardInvariant = item.id;
+  const head = document.createElement("label"); head.textContent = ui("ID", "ID");
+  const id = document.createElement("input"); id.value = item.id; id.readOnly = true; head.append(id);
+  const mark = document.createElement("span"); mark.className = "standard-mark"; mark.textContent = ui("定型", "Standard"); head.append(mark);
+  const body = document.createElement("label"); body.textContent = `${ui("内容", "Statement")}${ui("（", " (")}${STANDARD_LABELS[item.id]?.() || item.id}${ui("・", ", ")}${LANGUAGE_LABELS[standardInvariantLanguage(item)]?.() || ""}${ui("）", ")")}`;
+  const text = document.createElement("textarea"); text.value = item.statement; text.readOnly = true; body.append(text);
+  const del = document.createElement("button"); del.type = "button"; del.className = "btn-sm danger"; del.textContent = ui("外す", "Remove"); del.addEventListener("click", remove);
+  row.append(head, body, del); return row;
+}
+
+function standardPanel(list, done, close) {
+  const panel = document.createElement("div"); panel.className = "standard-panel"; panel.setAttribute("role", "group"); panel.setAttribute("aria-label", ui("定型の文から足す", "Add from standard text"));
+  const current = list.find(item => item?.id === "INV-LANG-1");
+  const chosen = { language: standardInvariantLanguage(current || {}) || "ja" };
+  panel.innerHTML = `<p class="standard-lead">${esc(ui("よく使う決まりの文を、そのまま足します。文は直せません。変えたいときは、行を外して自分の行を書いてください。", "Adds commonly used rules as they are. The text cannot be edited. To change it, remove the row and write your own."))}</p>`;
+  const boxes = new Map();
+  for (const id of STANDARD_INVARIANT_IDS) {
+    const wrap = document.createElement("label"); wrap.className = "checkbox-label";
+    const box = document.createElement("input"); box.type = "checkbox"; // The language row starts ticked even when present, so choosing a language here replaces it.
+    box.checked = id === "INV-LANG-1" || !list.some(item => item?.id === id); boxes.set(id, box);
+    wrap.append(box, document.createTextNode(STANDARD_LABELS[id]())); panel.append(wrap);
+    const preview = document.createElement("p"); preview.className = "standard-preview"; preview.dataset.previewFor = id; panel.append(preview);
+  }
+  const languages = document.createElement("fieldset"); languages.className = "standard-language";
+  const legend = document.createElement("legend"); legend.textContent = ui("言葉を選ぶ", "Choose a language"); languages.append(legend);
+  const hint = document.createElement("p"); hint.className = "hint";
+  // Wording: ライター&SNS 2026-11-12 (ANSWER_2026-11-12_saku_language_rule_wording_writer, W-7); the English follows the new
+  // order; the English is the translation team's (ANSWER_2026-11-12_saku_language_rule_wording_translation, 2026-11-15).
+  hint.textContent = ui("選んだ言葉で答えるよう、AI に頼む文が入ります。言葉が切り替わったと AI が気づいたときに知らせるよう頼む文も入りますが、知らせが来るとは限りません。AI の頭の中の考えは、SAKU からは見えません。",
+    "This adds a sentence asking the AI to reply in the chosen language. It also adds a sentence asking the AI to say so when it notices that its language has switched, but that notice may not come. SAKU cannot see the AI's internal reasoning.");
+  const showPreviews = () => { for (const id of STANDARD_INVARIANT_IDS) panel.querySelector(`[data-preview-for="${id}"]`).textContent = standardInvariant(id, chosen.language).statement; };
+  for (const language of CONVERSATION_LANGUAGES) {
+    const option = document.createElement("label"); option.className = "checkbox-label";
+    const radio = document.createElement("input"); radio.type = "radio"; radio.name = "standard-language"; radio.value = language; radio.checked = language === chosen.language;
+    radio.addEventListener("change", () => { if (radio.checked) { chosen.language = language; showPreviews(); } });
+    option.append(radio, document.createTextNode(LANGUAGE_LABELS[language]())); languages.append(option);
+  }
+  languages.append(hint); panel.append(languages); showPreviews();
+  const actions = document.createElement("div"); actions.className = "standard-actions";
+  const cancel = document.createElement("button"); cancel.type = "button"; cancel.className = "btn-sm"; cancel.textContent = ui("やめる", "Cancel"); cancel.addEventListener("click", close);
+  const apply = document.createElement("button"); apply.type = "button"; apply.className = "btn-sm primary"; apply.textContent = ui("足す", "Add");
+  apply.addEventListener("click", () => {
+    for (const id of STANDARD_INVARIANT_IDS) {
+      if (!boxes.get(id).checked) continue;
+      const row = standardInvariant(id, chosen.language);
+      const at = list.findIndex(item => item?.id === id);
+      // A row of the other language is replaced, never doubled (PLAN v2 §2-2).
+      if (at >= 0) list.splice(at, 1, row); else list.splice(decisionStart(list), 0, row);
+    }
+    close(); done();
+  });
+  actions.append(cancel, apply); panel.append(actions);
+  return panel;
 }
 
 function objectRow(fields, item, remove, { onIdChange = null } = {}) {
@@ -787,7 +881,15 @@ function renderHandoffs() {
     select.addEventListener("change", () => { item.reason_class = select.value; window.render?.(); }); reason.append(select); row.insertBefore(reason, row.lastElementChild);
     row.insertBefore(refChecks(() => item.id), row.lastElementChild);
     const related = document.createElement("label"); related.className = "checkbox-label"; const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.checked = Boolean(item.seat8_required); checkbox.addEventListener("change", () => { item.seat8_required = checkbox.checked; window.render?.(); }); related.append(checkbox, document.createTextNode(ui("席8へ渡す条件として関連付ける", "Link explicitly as a Seat 8 condition"))); row.insertBefore(related, row.lastElementChild);
-    rows.append(row);
+    row.dataset.handoffId = item.id; rows.append(row);
+  });
+  const standard = document.createElement("button"); standard.type = "button"; standard.className = "btn-sm standard-add"; standard.dataset.standardHandoffOpen = ""; standard.textContent = ui("定型の文から足す", "Add from standard text");
+  standard.setAttribute("aria-expanded", "false"); host.querySelector(".object-add").after(standard);
+  standard.addEventListener("click", () => {
+    const open = host.querySelector(".standard-panel");
+    if (open) { open.remove(); standard.setAttribute("aria-expanded", "false"); return; }
+    standard.after(standardHandoffPanel(list, () => { host.querySelector(".standard-panel")?.remove(); standard.setAttribute("aria-expanded", "false"); }));
+    standard.setAttribute("aria-expanded", "true");
   });
   host.querySelector(".object-add").addEventListener("click", () => { list.push({ id: `HANDOFF-${list.length + 1}`, reason_class: "OTHER", trigger: "", boundary_statement: "", seat8_required: true }); renderHandoffs(); });
 }
@@ -809,18 +911,116 @@ function renderReferences() {
   }
 }
 
+// ── 約束 6・10 の定型の文（Owner 2026-12-04, 結果 1357「全部推奨で」; β.14 C-2 の A と C・C-3 の A）──────────────────
+// The language a standard text starts in: the Character's 「やり取りの言葉」 row when it has one, else the screen's language.
+function standardTextLanguage() {
+  const row = (get(state(), "unified.hard_invariants") || []).find(item => item && item.id === "INV-LANG-1");
+  return standardInvariantLanguage(row || {}) || (locale() === "en" ? "en" : "ja");
+}
+function languageChoice(name, chosen, onChange) {
+  const box = document.createElement("fieldset"); box.className = "standard-language";
+  const legend = document.createElement("legend"); legend.textContent = ui("言葉を選ぶ", "Choose a language"); box.append(legend);
+  for (const language of CONVERSATION_LANGUAGES) {
+    const option = document.createElement("label"); option.className = "checkbox-label";
+    const radio = document.createElement("input"); radio.type = "radio"; radio.name = name; radio.value = language; radio.checked = language === chosen;
+    radio.addEventListener("change", () => { if (radio.checked) onChange(language); });
+    option.append(radio, document.createTextNode(LANGUAGE_LABELS[language]())); box.append(option);
+  }
+  return box;
+}
+function panelActions(applyText, close, apply) {
+  const actions = document.createElement("div"); actions.className = "standard-actions";
+  const cancel = document.createElement("button"); cancel.type = "button"; cancel.className = "btn-sm"; cancel.textContent = ui("やめる", "Cancel"); cancel.addEventListener("click", close);
+  const ok = document.createElement("button"); ok.type = "button"; ok.className = "btn-sm primary"; ok.textContent = applyText; ok.addEventListener("click", apply);
+  actions.append(cancel, ok); return { actions, ok };
+}
+
+/** Brings the 「人に任せる条件」 row with the given id into view: opens the boundary chapter, scrolls, focuses its trigger. */
+function showHandoffRow(id) {
+  const row = [...document.querySelectorAll("#handoffEditor [data-handoff-id]")].find(one => one.dataset.handoffId === id); if (!row) return;
+  const chapter = row.closest("section.chapter"); if (chapter?.classList.contains("is-closed")) { chapter.classList.remove("is-closed"); chapter.querySelector("h2")?.setAttribute("aria-expanded", "true"); }
+  row.classList.add("standard-arrived"); row.scrollIntoView({ block: "center" }); row.querySelector("textarea")?.focus({ preventScroll: true });
+}
+
+/** Puts in the standard row (約束 6) unless a row with its id is there, then shows the row. Returns { added, id }.
+ *  C-2 A: ②の上の箱の 「言い切らない 1 行を足す」 calls this directly (案の紙 2026-12-03 の A：押すと入り、その行へ移る). */
+function putStandardHandoff(language = standardTextLanguage()) {
+  const path = "unified.human_handoff_conditions"; let list = get(state(), path); if (!Array.isArray(list)) { list = []; set(state(), path, list); }
+  const before = list.length; addStandardHandoff(list, language); const added = list.length > before;
+  if (added) { renderHandoffs(); renderReferences(); window.render?.(); }
+  showHandoffRow(STANDARD_HANDOFF_ID);
+  return { added, id: STANDARD_HANDOFF_ID };
+}
+
+function standardHandoffPanel(list, close) {
+  const panel = document.createElement("div"); panel.className = "standard-panel"; panel.dataset.standardHandoffPanel = ""; panel.setAttribute("role", "group"); panel.setAttribute("aria-label", ui("定型の文から足す", "Add from standard text"));
+  const present = list.some(item => item && item.id === STANDARD_HANDOFF_ID);
+  panel.innerHTML = `<p class="standard-lead">${esc(present
+    ? ui("この行（" + STANDARD_HANDOFF_ID + "）は、もう入っています。「行へ移る」で、その行を開きます。", "This row (" + STANDARD_HANDOFF_ID + ") is already in the list. “Go to the row” opens it.")
+    : ui("言い切らないための 1 行を足します。足した後は、ほかの行と同じように直せます。", "Adds one row that keeps the Character from answering flatly. Once added, it can be edited like any other row."))}</p>`;
+  const chosen = { language: standardTextLanguage() };
+  const preview = document.createElement("dl"); preview.className = "standard-preview"; preview.dataset.standardHandoffPreview = "";
+  const show = () => { const row = standardHandoff(chosen.language); preview.innerHTML = `<dt>${esc(ui("きっかけ", "Trigger"))}</dt><dd>${esc(row.trigger)}</dd><dt>${esc(ui("境界", "Boundary"))}</dt><dd>${esc(row.boundary_statement)}</dd><dt>${esc(ui("理由区分", "Reason class"))}</dt><dd>${esc(row.reason_class)}</dd>`; };
+  panel.append(preview); if (!present) panel.append(languageChoice("standard-handoff-language", chosen.language, language => { chosen.language = language; show(); })); show();
+  const { actions } = panelActions(present ? ui("行へ移る", "Go to the row") : ui("足す", "Add"), close, () => { close(); putStandardHandoff(chosen.language); });
+  panel.append(actions); return panel;
+}
+
+// C-3: 「定型の文から選ぶ」 beside 「不確実性の表し方」. When the field already has text, the panel asks before replacing it.
+function renderUncertaintyStandard() {
+  const host = document.querySelector('.registry-field[data-canonical-path="expression_semantics.uncertainty_expression"]'); if (!host || host.querySelector("[data-standard-uncertainty-open]")) return;
+  const input = host.querySelector("[data-path]"); if (!input) return;
+  const open = document.createElement("button"); open.type = "button"; open.className = "btn-sm standard-add"; open.dataset.standardUncertaintyOpen = ""; open.textContent = ui("定型の文から選ぶ", "Choose from standard text"); open.setAttribute("aria-expanded", "false");
+  const close = () => { host.querySelector("[data-standard-uncertainty-panel]")?.remove(); open.setAttribute("aria-expanded", "false"); };
+  open.addEventListener("click", () => {
+    if (host.querySelector("[data-standard-uncertainty-panel]")) { close(); return; }
+    const panel = document.createElement("div"); panel.className = "standard-panel"; panel.dataset.standardUncertaintyPanel = ""; panel.setAttribute("role", "group"); panel.setAttribute("aria-label", ui("定型の文から選ぶ", "Choose from standard text"));
+    const filled = input.value.trim() !== "";
+    panel.innerHTML = `<p class="standard-lead">${esc(filled
+      ? ui("今の文を、下の文に入れ替えます。入れ替えた後も直せます。", "Replaces the current text with the text below. It can still be edited afterwards.")
+      : ui("下の文を入れます。入れた後も直せます。", "Inserts the text below. It can still be edited afterwards."))}</p>`;
+    const chosen = { language: standardTextLanguage() };
+    const preview = document.createElement("p"); preview.className = "standard-preview"; preview.dataset.standardUncertaintyPreview = "";
+    const show = () => { preview.textContent = standardUncertainty(chosen.language); };
+    panel.append(preview, languageChoice("standard-uncertainty-language", chosen.language, language => { chosen.language = language; show(); })); show();
+    const { actions } = panelActions(filled ? ui("入れ替える", "Replace") : ui("入れる", "Insert"), close, () => {
+      input.value = standardUncertainty(chosen.language); input.dispatchEvent(new Event("input", { bubbles: true })); close(); input.focus();
+    });
+    panel.append(actions); open.after(panel); open.setAttribute("aria-expanded", "true");
+  });
+  host.append(open);
+}
+
 function wireFrozenActions() {
   // Ticking keeps the Character's existing order and appends new values; unticking removes.
   for (const host of document.querySelectorAll("[data-enum-list]")) host.addEventListener("change", event => { const box = event.target.closest("input[data-enum-option]"); if (!box) return; const list = normalizeList(host.dataset.enumList); const value = box.dataset.enumOption; const at = list.indexOf(value); if (box.checked && at < 0) list.push(value); if (!box.checked && at >= 0) list.splice(at, 1); window.render?.(); });
   document.querySelector("[data-jump-chapter]")?.addEventListener("click", () => { const target = document.querySelector('[data-frozen-chapter="boundary"]'); const details = target?.closest("details"); if (details) details.open = true; target?.scrollIntoView({ behavior: "smooth" }); target?.querySelector("input,select,textarea,button")?.focus(); });
   document.querySelector(".tuning-symptom-grid")?.addEventListener("click", event => { const button = event.target.closest("[data-tuning-symptom]"); if (!button) return; const item = TUNING_ITEMS.find(one => one.id === button.dataset.tuningSymptom); const related = FIELDS.filter(one => one.tuning.includes(item.id)); document.getElementById("tuningRegistryDetail").innerHTML = `<strong>${esc(localized(item.symptom, locale()))}</strong><p>Current: ${related.map(one => esc(localized(one.label, locale()))).join(" / ") || "UNKNOWN"}</p><p>${ui("実際の応答は、AI プラットフォームの新しい会話で確かめてください。", "Check the actual responses in a new conversation on the AI platform.")}</p><p>${ui("Recommendationは自動適用されません。関連項目のHelpを開き、Previewを確認してから明示的に編集してください。", "Recommendations are not applied automatically. Open the related field Help, preview the change, then edit explicitly.")}</p>`; });
-  for (const id of ["resetAll", "loadExample"]) document.getElementById(id)?.addEventListener("click", () => setTimeout(renderStructuredEditors, 0));
+}
+
+// β.14 keying K-5 (2026-12-23): when ② takes in another Character (新規作成, 記入例 and the like), the structured editors
+// (必ず守ること, 人に任せる条件, the ticks of the enum lists, the references) are drawn again from it. The page's
+// replaceCharacterData puts the new form in `data` and then calls syncDom, so syncDom is wrapped: it draws them again when
+// the form is another one than they were drawn from. They used to be drawn on a timer after the click, which since
+// 2026-10-14 ran before 新規作成's question was answered: the previous Character stayed on screen, and a tick put on it saved
+// only that tick.
+function redrawStructuredOnReplace() {
+  const original = window.syncDom;
+  if (typeof original !== "function" || original.redrawsStructuredEditors) return;
+  const wrapped = function (...args) {
+    const result = original.apply(this, args);
+    if (state() !== structuredDrawnFor) renderStructuredEditors();
+    return result;
+  };
+  wrapped.redrawsStructuredEditors = true;
+  window.syncDom = wrapped;
 }
 
 initializeTrainerCandidateReview();
+redrawStructuredOnReplace();
 // Exposed before the first render so the page's surface-rendered listener can
 // already decorate (guide labels, datalists) from that first render on.
-window.SAKU_FROZEN_IA = Object.freeze({ chapters: CHAPTERS, fields: FIELDS, refresh: renderSurface, renderStructuredEditors, decorateFromGuide });
+window.SAKU_FROZEN_IA = Object.freeze({ chapters: CHAPTERS, fields: FIELDS, refresh: renderSurface, renderStructuredEditors, decorateFromGuide, putStandardHandoff });
 renderSurface();
 // Guide-derived labels (option names, reason_class meanings) are filled in
 // place once the field guide has loaded — no re-render, nothing typed is lost.

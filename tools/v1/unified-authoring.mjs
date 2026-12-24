@@ -32,6 +32,7 @@ import {
   validateUnifiedV1,
   isUnifiedV1,
 } from "../unified-v1/unified-schema-v1.mjs";
+import { DECISION_IDS, orderHardInvariants } from "../unified-v1/standard-invariants.mjs";
 
 export { UNIFIED_SCHEMA_V1, validateUnifiedV1, isUnifiedV1 };
 
@@ -118,12 +119,45 @@ function setPath(target, path, value) {
   node[parts[parts.length - 1]] = value;
 }
 
+// Holds nothing a person would see as content: absent, whitespace, or an empty list.
+const isEmptyValue = value => value === undefined || value === null
+  || (Array.isArray(value) ? value.every(isEmptyValue) : typeof value === "string" && value.trim() === "");
+
+// The optional objects a mapped field sits in. The adopted schema refuses them empty, so one goes with its last field.
+const OPTIONAL_CONTAINERS = new Set([
+  "expression_semantics",
+  "expression_semantics.interaction_tendencies",
+  "expression_semantics.presentation_intent",
+]);
+
+/** Take out a field the author emptied, then the optional objects it leaves empty. A required field is left missing, for the check to name. */
+function clearPath(target, path) {
+  const parts = path.split(".");
+  const key = parts.pop();
+  const parent = parts.length ? getPath(target, parts.join(".")) : target;
+  if (!parent || typeof parent !== "object" || isEmptyValue(parent[key])) return;
+  delete parent[key];
+  while (parts.length && OPTIONAL_CONTAINERS.has(parts.join("."))) {
+    const containerPath = parts.join(".");
+    if (Object.keys(getPath(target, containerPath)).length) break;
+    const name = parts.pop();
+    delete (parts.length ? getPath(target, parts.join(".")) : target)[name];
+  }
+}
+
 const asList = value => {
   if (Array.isArray(value)) return value.map(item => String(item).trim()).filter(Boolean);
   const text = String(value == null ? "" : value).trim();
   if (!text) return [];
   return text.split(/[\n,、]/).map(item => item.trim()).filter(Boolean);
 };
+
+/** One list the screen shows whole: absent stays as the base had it, entries are written, and a list with nothing left is taken out (結果 1844). */
+function applyList(target, path, raw, list = asList(raw)) {
+  if (raw === undefined || raw === null) return;
+  if (list.length) setPath(target, path, list);
+  else clearPath(target, path);
+}
 
 // A revision the Owner can tell apart from the one they opened. Editing never
 // writes over the source Character; it produces the next revision of it.
@@ -132,6 +166,24 @@ export function nextRevision(current) {
   const match = /^(\d+)\.(\d+)\.(\d+)(.*)$/.exec(text);
   if (!match) return text ? `${text}+1` : "0.1.0-draft";
   return `${match[1]}.${Number(match[2]) + 1}.0`;
+}
+
+/**
+ * The revision a save of ② gives when the same Character already has revisions (β.14, 2026-12-23): the next one
+ * above the highest of them and of the one opened, so a save never takes a revision in use. Opening 1.0.0 while
+ * 1.1.0 exists gave 1.1.0 again: a second row of 1.1.0 in ①, and revisions/1.1.0.json written over.
+ * With nothing above the opened one it is nextRevision(current), as before. Revisions not in the x.y.z form are
+ * only compared for being equal.
+ */
+export function nextFreeRevision(current, taken = []) {
+  const parse = text => { const match = /^(\d+)\.(\d+)\.(\d+)/.exec(String(text || "").trim()); return match ? match.slice(1, 4).map(Number) : null; };
+  const above = (a, b) => (a[0] - b[0] || a[1] - b[1] || a[2] - b[2]) > 0;
+  const used = new Set((Array.isArray(taken) ? taken : []).map(item => String(item || "").trim()).filter(Boolean));
+  let top = String(current || "").trim();
+  for (const revision of used) { const a = parse(revision), b = parse(top); if (a && b && above(a, b)) top = revision; }
+  let next = nextRevision(top);
+  while (used.has(next)) next = nextRevision(next);
+  return next;
 }
 
 /**
@@ -147,32 +199,32 @@ export function toUnifiedCharacter(form, base = null, options = {}) {
 
   for (const entry of AUTHORITATIVE_FIELD_MAP) {
     const raw = getPath(form, entry.form);
+    // A field the form does not carry (an older draft, a caller that hands in some fields only) stays as the base had
+    // it. A field the form carries empty was emptied by the author: it is taken out, so the old text does not come back
+    // (結果 1838 S1). Nothing is written as an empty value the schema would reject.
+    if (raw === undefined || raw === null) continue;
     if (entry.kind === "list") {
       const list = asList(raw);
-      // An empty optional list is left as the base had it rather than being
-      // written as an empty array the schema would reject.
       if (list.length) setPath(character, entry.canonical, list);
-      else if (getPath(character, entry.canonical) === undefined) { /* leave unset */ }
-      else if (Array.isArray(getPath(character, entry.canonical)) && !base) setPath(character, entry.canonical, []);
+      else clearPath(character, entry.canonical);
       continue;
     }
-    const text = String(raw == null ? "" : raw).trim();
+    // The fields the form could not show until 結果 1838 S2 were carried through as they were; unchanged, they still are.
+    if (entry.form.startsWith("unified.") && raw === getPath(character, entry.canonical)) continue;
+    const text = String(raw).trim();
     if (text) setPath(character, entry.canonical, text);
+    else clearPath(character, entry.canonical);
   }
 
   const extras = (form && form.unified) || {};
   const core = character.character_core;
   core.role_kind = "CHARACTER_ROLE";
 
-  const workModes = asList(extras.work_modes);
-  if (workModes.length) character.purpose.work_modes = workModes;
-
-  const allowed = asList(extras.allowed_variation);
-  const prohibited = asList(extras.prohibited_drift);
-  core.expressive_range = {
-    allowed_variation: allowed.length ? allowed : (core.expressive_range?.allowed_variation || []),
-    prohibited_drift: prohibited.length ? prohibited : (core.expressive_range?.prohibited_drift || []),
-  };
+  // The ten lists ② shows whole follow the mapped fields' rule (結果 1844): emptied, the old list does not come back. All
+  // ten are required, so the check names the one that is empty and the save stops.
+  applyList(character, "purpose.work_modes", extras.work_modes);
+  applyList(character, "character_core.expressive_range.allowed_variation", extras.allowed_variation);
+  applyList(character, "character_core.expressive_range.prohibited_drift", extras.prohibited_drift);
 
   // Input Integrity is a Character-level invariant, not a preference. It is
   // always present and is never sourced from the form.
@@ -183,8 +235,8 @@ export function toUnifiedCharacter(form, base = null, options = {}) {
   // and left the locators pointing at the wrong invariant; the locator check
   // (PR #30) then refused an unchanged save. The base order is now kept: rows
   // the author edited are updated in place, rows the base had stay where they
-  // were, new rows go to the end, and Input Integrity is inserted first only
-  // for a Character that never had it.
+  // were, new rows go after them (and in front of INV-DEC-1〜3, see below), and
+  // Input Integrity is inserted first only for a Character that never had it.
   const authored = (Array.isArray(extras.hard_invariants) ? extras.hard_invariants : [])
     .map(item => (typeof item === "string"
       ? { id: `INV-${item.slice(0, 24).replace(/[^A-Za-z0-9._:-]/g, "-") || "AUTHORED"}`, statement: item }
@@ -199,23 +251,44 @@ export function toUnifiedCharacter(form, base = null, options = {}) {
   }
   if (!invariants.some(item => item.id === "INV-INPUT-INTEGRITY")) invariants.unshift({ id: "INV-INPUT-INTEGRITY", statement: INPUT_INTEGRITY_STATEMENT });
   for (const item of authored) if (authoredById.has(item.id)) { invariants.push(item); authoredById.delete(item.id); }
-  core.hard_invariants = invariants;
+  // A row the form took out is taken out (結果 1321 C-1, β.13's 「削除」 put it back on save; before that, from 結果 741 の 4,
+  // only the standard rows INV-EXT-1 and INV-LANG-1 were). Input Integrity and INV-DEC-1〜3 are kept whatever the form
+  // says: every Character has them (結果 97), and the screen shows them fixed. A form that still carries a row as plain
+  // text (an older draft) names no ids, so nothing is taken out for it. A row whose text was emptied is not taken out:
+  // its id is still on the form. INV-DEC-1〜3 are kept as the last three rows, which saku-mcp's verifyDecisionPolicy
+  // reads: a row added after them (β.13 put new rows at the end) moves in front of them. The locators follow below,
+  // by id (relocateRequirementRefs); a reference to a row taken out goes with it.
+  const formRows = Array.isArray(extras.hard_invariants) ? extras.hard_invariants : null;
+  const formRowIds = formRows && formRows.every(item => item && typeof item === "object")
+    ? new Set(formRows.map(item => String(item.id || "INV-AUTHORED")))
+    : null;
+  const fixedRow = id => id === "INV-INPUT-INTEGRITY" || DECISION_IDS.includes(id);
+  const kept = formRowIds ? invariants.filter(item => fixedRow(item.id) || formRowIds.has(item.id)) : invariants;
+  const removedRowIds = new Set(invariants.filter(item => !kept.includes(item)).map(item => item.id));
+  core.hard_invariants = orderHardInvariants(kept);
 
-  const handoffSource = Array.isArray(extras.human_handoff_conditions) ? extras.human_handoff_conditions : [];
-  const explicitHandoffIds = new Set(handoffSource.filter(item => item && typeof item === "object" && item.seat8_required)
-    .map((item, index) => String(item.id || `HANDOFF-${index + 1}`)));
-  const handoff = handoffSource
-    .map((item, index) => (typeof item === "string"
-      ? { id: `HANDOFF-${index + 1}`, reason_class: "JUDGMENT_REQUIRED", trigger: item, boundary_statement: item, action: "HANDOFF_TO_HUMAN" }
-      : {
-          id: String(item?.id || `HANDOFF-${index + 1}`),
-          reason_class: String(item?.reason_class || "JUDGMENT_REQUIRED"),
-          trigger: String(item?.trigger || ""),
-          boundary_statement: String(item?.boundary_statement || item?.trigger || ""),
-          action: "HANDOFF_TO_HUMAN",
-        }))
-    .filter(item => item.trigger.trim());
-  if (handoff.length) core.human_handoff_conditions = handoff;
+  // A hand-off row whose trigger was emptied stays, with the trigger empty, so the check names 「人に任せる条件」 and what
+  // is left of the row is not lost. A row added and never written (nothing in it, not in the base) is left out, as before.
+  const baseHandoffIds = (base?.character_core?.human_handoff_conditions || []).map(item => item?.id);
+  const handoffRows = Array.isArray(extras.human_handoff_conditions) ? extras.human_handoff_conditions.map((item, index) => {
+    const source = item && typeof item === "object" ? item : { reason_class: "JUDGMENT_REQUIRED", trigger: item, boundary_statement: item };
+    const trigger = isEmptyValue(source.trigger) ? "" : String(source.trigger);
+    const row = {
+      id: String(source.id || `HANDOFF-${index + 1}`),
+      reason_class: String(source.reason_class || "JUDGMENT_REQUIRED"),
+      trigger,
+      boundary_statement: String(source.boundary_statement || trigger),
+      action: "HANDOFF_TO_HUMAN",
+    };
+    return { row, seat8: Boolean(source.seat8_required), written: Boolean(trigger) || baseHandoffIds.includes(row.id) || !isEmptyValue(row.boundary_statement) };
+  }) : null;
+  const keptHandoffs = handoffRows?.filter(item => item.written);
+  applyList(character, "character_core.human_handoff_conditions", handoffRows, keptHandoffs?.map(item => item.row));
+  // The references to a row that went go with it, as for the invariants above.
+  if (handoffRows) {
+    const keptIds = new Set(keptHandoffs.map(item => item.row.id));
+    for (const id of [...baseHandoffIds, ...handoffRows.map(item => item.row.id)]) if (!keptIds.has(id)) removedRowIds.add(id);
+  }
 
   const composition = character.assistant_composition;
   composition.profile_version = composition.profile_version || "v1";
@@ -229,20 +302,16 @@ export function toUnifiedCharacter(form, base = null, options = {}) {
     composition[seat] = body;
   }
   const seat8 = { ...(composition.seat8 || {}), function: SEAT8_FUNCTION };
-  const contribution = asList(extras.seat8_expected_human_contribution);
-  if (contribution.length) seat8.expected_human_contribution = contribution;
-  else if (!seat8.expected_human_contribution) seat8.expected_human_contribution = [];
-  const questions = asList(extras.seat8_handoff_question_requirements);
-  if (questions.length) seat8.handoff_question_requirements = questions;
-  else if (!seat8.handoff_question_requirements) seat8.handoff_question_requirements = [];
-  const materials = asList(extras.seat8_handoff_material_requirements);
-  if (materials.length) seat8.handoff_material_requirements = materials;
-  else if (!seat8.handoff_material_requirements) seat8.handoff_material_requirements = [];
+  if (seat8.expected_human_contribution === "") seat8.expected_human_contribution = []; // the blank skeleton holds it as text
+  applyList(seat8, "expected_human_contribution", extras.seat8_expected_human_contribution);
+  applyList(seat8, "handoff_question_requirements", extras.seat8_handoff_question_requirements);
+  applyList(seat8, "handoff_material_requirements", extras.seat8_handoff_material_requirements);
   // A Seat 8 reference is created only when the author explicitly marks that
   // handoff row as related.  It is never inferred from similar prose. A
   // reference the base already carried keeps its locator (recomputed below).
+  // A form that does not carry the rows says nothing about them: the references stay with the rows.
   const baseSeat8Refs = base?.assistant_composition?.seat8?.human_required_condition_refs || [];
-  seat8.human_required_condition_refs = [...explicitHandoffIds].map(requirement_id => {
+  if (keptHandoffs) seat8.human_required_condition_refs = [...new Set(keptHandoffs.filter(item => item.seat8).map(item => item.row.id))].map(requirement_id => {
     const previous = baseSeat8Refs.find(ref => ref && ref.requirement_id === requirement_id);
     return previous && typeof previous === "object" && "locator" in previous ? { requirement_id, locator: previous.locator } : { requirement_id };
   });
@@ -251,7 +320,9 @@ export function toUnifiedCharacter(form, base = null, options = {}) {
   const axes = { ...(character.personality_axes || {}) };
   for (const key of AXIS_KEYS) {
     const value = extras.axes ? extras.axes[key] : undefined;
-    if (value === undefined || value === null || String(value).trim() === "") continue;
+    if (value === undefined || value === null) continue;
+    // Put back to 「未選択」: the axis is missing and the check says so; the old choice does not pass for it (結果 1838 S3).
+    if (String(value).trim() === "") { if (!isEmptyValue(axes[key])) delete axes[key]; continue; }
     axes[key] = (key === "i_thinking_pause_ms" || key === "k_whitespace_percent") ? Number(value) : String(value);
   }
   character.personality_axes = axes;
@@ -272,9 +343,10 @@ export function toUnifiedCharacter(form, base = null, options = {}) {
       if (previous) return "locator" in previous ? { requirement_id: item.requirement_id, locator: previous.locator } : item;
       return { requirement_id: item.requirement_id, locator: LOCATOR_PENDING };
     });
-    if (list.length) conformance[key] = list;
-    else if (!Array.isArray(conformance[key])) conformance[key] = [];
+    applyList(conformance, key, source, list);
   }
+  // A reference to a row taken out above goes with the row (the screen unticks it too).
+  if (removedRowIds.size) for (const key of Object.keys(conformance)) if (Array.isArray(conformance[key])) conformance[key] = conformance[key].filter(ref => !(ref && removedRowIds.has(ref.requirement_id)));
   character.conformance_expectations = conformance;
 
   // Locators are index-based and the arrays above may have moved: every ref
@@ -286,7 +358,9 @@ export function toUnifiedCharacter(form, base = null, options = {}) {
   for (const list of Object.values(character.conformance_expectations)) for (const ref of Array.isArray(list) ? list : []) if (ref && ref.locator === LOCATOR_PENDING) delete ref.locator;
 
   if (options.bumpRevision) {
-    character.identity.character_revision = nextRevision(base?.identity?.character_revision || character.identity.character_revision);
+    const from = base?.identity?.character_revision || character.identity.character_revision;
+    // takenRevisions: the revisions ① already holds for this character_id (β.14, 2026-12-23); absent, as before.
+    character.identity.character_revision = Array.isArray(options.takenRevisions) ? nextFreeRevision(from, options.takenRevisions) : nextRevision(from);
   }
   return character;
 }
@@ -337,6 +411,9 @@ export function fromUnifiedCharacter(character) {
   const seat8 = composition.seat8 || {};
   const conformance = character?.conformance_expectations || {};
   form.unified = {
+    // interaction_tendencies and appearance, filled by the map above (結果 1838 S2: this object used to replace them, so
+    // they opened empty).
+    ...form.unified,
     work_modes: (character?.purpose?.work_modes || []).slice(),
     allowed_variation: (core.expressive_range?.allowed_variation || []).slice(),
     prohibited_drift: (core.expressive_range?.prohibited_drift || []).slice(),
@@ -351,6 +428,42 @@ export function fromUnifiedCharacter(character) {
     prohibited_drift_refs: clone(conformance.prohibited_drift_refs || []),
     continuity_refs: clone(conformance.continuity_refs || []),
   };
+  return form;
+}
+
+/**
+ * The Character a working draft of ② was opened from (結果 1846). Saving without it would keep the revision and drop what
+ * the screen does not show, extensions first. The draft carries it; a draft written by β.13 after it was resumed once does
+ * not, and is traced by the Active SAKU (a draft belongs to it: choosing another one drops the draft), then by the form it was
+ * opened with, whose record has its keys sorted.
+ *
+ * In the desktop app 新規作成 lets the selection go, so a draft beside a selection is an edit of it. The public web tool
+ * keeps the old selection when a blank form is started, so there the id has to match as well.
+ *
+ * `lost`: the draft names no source and there is no selection left to trace it by; ② does not save it.
+ */
+export function traceDraftSource(draft, { opened = null, active = null, desktop = false } = {}) {
+  if (isUnifiedV1(draft?._unified_source)) return { source: clone(draft._unified_source), lost: false };
+  const chosen = active?.character || null;
+  const source = [chosen, chosen?._unified_source, opened?._unified_source].find(isUnifiedV1) || null;
+  if (source && (desktop || String(draft?.meta?.slug || "").trim() === source.identity?.character_id)) return { source: clone(source), lost: false };
+  return { source: null, lost: !chosen };
+}
+
+/**
+ * A draft laid over the form of its source. Until 結果 1838 S2 the four interaction fields and the appearance opened empty,
+ * so an older draft holds them empty without anyone having emptied them: where the form opened with them empty and the
+ * source has a text, the draft says nothing about the field and the source's text is shown. Emptied by the author (they
+ * opened with their text), they stay emptied. The source itself is not laid over: it is already the form's, as it was saved.
+ */
+export function draftOverSource(draft, source, opened = null) {
+  const form = clone(draft);
+  delete form._unified_source;
+  const shown = fromUnifiedCharacter(source);
+  for (const entry of AUTHORITATIVE_FIELD_MAP) {
+    if (!entry.form.startsWith("unified.") || isEmptyValue(getPath(shown, entry.form))) continue;
+    if (isEmptyValue(getPath(form, entry.form)) && isEmptyValue(getPath(opened, entry.form))) setPath(form, entry.form, undefined);
+  }
   return form;
 }
 

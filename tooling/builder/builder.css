@@ -543,3 +543,41 @@ input[type="date"] {
 
 /* Owner 結果 188 (Q27): why a sample Character cannot be saved, beside the save button. */
 .sample-read-only { margin: 8px 0 0; padding: 8px 12px; border: 1px solid #c9a24a; border-radius: 8px; background: #fbf4df; color: #5a4310; font-size: 13px; }
+
+/* Owner 結果 741 の 4 (PLAN_2026-11-12 v2): the standard rows of ② and the panel that adds them. */
+.standard-add { margin-left: .5rem; }
+.standard-row textarea[readonly], .standard-row input[readonly] { background: #f4efe7; color: #3c3428; }
+.standard-mark { display: inline-block; margin-top: .3rem; padding: 1px 8px; border: 1px solid #b8a37c; border-radius: 999px; font-size: .72rem; font-weight: 700; color: #5a4310; background: #fbf4df; justify-self: start; }
+.standard-panel { margin: .75rem 0; padding: .75rem; border: 1px solid rgba(84,65,45,.28); border-radius: 8px; background: #fffdf8; display: grid; gap: .45rem; }
+.standard-panel .standard-lead, .standard-panel .hint { margin: 0; font-size: .82rem; color: #4b5a52; }
+.standard-panel .standard-preview { margin: 0 0 .3rem 1.6rem; font-size: .8rem; color: #3c3428; }
+.standard-panel .standard-language { border: 1px solid rgba(84,65,45,.18); border-radius: 7px; padding: .5rem .7rem; display: grid; gap: .3rem; }
+.standard-panel .standard-actions { display: flex; gap: .5rem; justify-content: flex-end; }
+/* β.14 C-2・C-3 (結果 1357): the standard texts of 約束 6・10. */
+.standard-panel dl.standard-preview { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .7rem; margin: 0; }
+.standard-panel dl.standard-preview dt { font-weight: 700; color: #5a4310; }
+.standard-panel dl.standard-preview dd { margin: 0; }
+.object-row.standard-arrived { outline: 2px solid #b8a37c; outline-offset: 3px; border-radius: 6px; }
+
+/* β.14 C-5: what the tuning changed — the list under the notice and the mark on each changed field. */
+.tuning-changed-fields {
+  margin: 6px 0 0;
+  padding: 8px 11px;
+  border: 1px solid #b9a44c;
+  border-left-width: 4px;
+  border-radius: 6px;
+  background: #fffdf3;
+  color: #4a3f14;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.tuning-changed-fields .tuning-changed-head { margin: 0 0 4px; font-weight: 600; }
+.tuning-changed-fields ul { margin: 0; padding: 0; list-style: none; }
+.tuning-changed-fields li + li { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e0d39a; }
+.tuning-changed-fields span.tuning-changed-name { font-weight: 600; }
+dl.tuning-changed-values { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 10px; margin: 4px 0 0; }
+dl.tuning-changed-values dt { color: #6a5a12; }
+dl.tuning-changed-values dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tuning-changed { outline: 2px solid #c9a227; outline-offset: 3px; border-radius: 6px; }
+.tuning-changed-badge { margin: 2px 0 4px; border-color: #b9a44c; background: #fdf8e6; color: #4a3f14; }
+.tuning-changed-detail { padding: 6px 9px; border-radius: 6px; background: #fdf8e6; font-size: 13px; }

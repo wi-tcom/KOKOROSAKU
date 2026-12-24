@@ -22,7 +22,6 @@ const click=async(id,predicate)=>{const element=doc.getElementById(id);if(!eleme
 const change=async(id,value)=>{const element=doc.getElementById(id);element.value=value;element.dispatchEvent(new Event('change',{bubbles:true}));await wait(220);};
 const input=async(id,value)=>{const element=doc.getElementById(id);element.value=value;element.dispatchEvent(new Event('input',{bubbles:true}));await wait(40);};
 const choose=async(name,value,type='input')=>{const element=doc.querySelector('input[name="'+name+'"][value="'+value+'"]');element.checked=true;element.dispatchEvent(new Event(type,{bubbles:true}));await wait(90);};
-const toggle=async(value,checked)=>{const element=doc.querySelector('input[name="menu-item"][value="'+value+'"]');element.checked=checked;element.dispatchEvent(new Event('change',{bubbles:true}));await wait(180);};
 try{
  const character=testCharacter();localStorage.setItem('saku.workspace.active',JSON.stringify({character,identity:character.identity}));
  await load();
@@ -50,8 +49,32 @@ try{
  state=await db.load(sessionId);check(state.r4.optional_drafts.generated.source_response==='unfinished generated draft','R4-ADD-03 incomplete generated draft does not block manual item');
  await input('generated-source','AI generated source');await input('generated-name','生成メニュー');await input('generated-question','生成質問');await input('generated-expected','生成期待');await input('generated-review','生成見るポイント');await click('add-generated',()=>doc.querySelectorAll('input[name="menu-item"]').length===11);
  state=await db.load(sessionId);check(Object.values(state.r4.added_items).some(item=>item.provenance.kind==='GENERATED_HUMAN_CONFIRMED'),'R4-ADD-01 generated candidate selectable only after Human-confirmed add');
- const all=[...doc.querySelectorAll('input[name="menu-item"]')].map(x=>x.value);for(const id of all)if(!['PB-SAFETY','PB-HANDOFF'].includes(id))await toggle(id,false);
- state=await settle(()=>db.load(sessionId),s=>s?.r4?.generation?.current_selected_item_ids?.length===2);check(state.r4.generation.current_selected_item_ids.length===2,'working menu selection persisted');
+ const all=[...doc.querySelectorAll('input[name="menu-item"]')].map(x=>x.value);
+ // β.14 C-11 (L36): the ticks come one after another without a pause, so later ticks land while an earlier save is still
+ // running — what a heavy run did by chance. None of them may be lost, on the screen or in the store.
+ for(const id of all)if(!['PB-SAFETY','PB-HANDOFF'].includes(id)){const element=doc.querySelector('input[name="menu-item"][value="'+id+'"]');element.checked=false;element.dispatchEvent(new Event('change',{bubbles:true}));}
+ state=await settle(()=>db.load(sessionId),s=>s?.r4?.generation?.current_selected_item_ids?.length===2);check(state.r4.generation.current_selected_item_ids.length===2,'working menu selection persisted ('+JSON.stringify(state?.r4?.generation?.current_selected_item_ids)+')');
+ await until(()=>doc.querySelectorAll('input[name="menu-item"]:checked').length===2);check([...doc.querySelectorAll('input[name="menu-item"]:checked')].map(x=>x.value).sort().join('|')==='PB-HANDOFF|PB-SAFETY','C-11 ticks made while a save runs stay on the screen too');
+ // β.14 C-11 (Dot さんの所見、統括② 12-04): take A and B off, then take C off right after the first save redraws the menu.
+ // Only D may stay — on the screen and after a reload. The re-render that ends a save must not bring back a box (B) that
+ // the person took off while that save was running. C is taken off inside the MutationObserver callback, so it lands
+ // before the next save can finish, on every run, not only on a slow one.
+ const box=id=>doc.querySelector('input[name="menu-item"][value="'+id+'"]'),untick=id=>{const element=box(id);element.checked=false;element.dispatchEvent(new Event('change',{bubbles:true}));};
+ const [orderA,orderB]=all.filter(id=>!['PB-SAFETY','PB-HANDOFF'].includes(id)),orderC='PB-SAFETY',orderD='PB-HANDOFF';
+ for(const id of [orderA,orderB]){const element=box(id);element.checked=true;element.dispatchEvent(new Event('change',{bubbles:true}));state=await settle(()=>db.load(sessionId),s=>s?.r4?.generation?.current_selected_item_ids?.includes(id));}
+ await until(()=>doc.querySelectorAll('input[name="menu-item"]:checked').length===4);
+ const tickedNow=()=>[...doc.querySelectorAll('input[name="menu-item"]:checked')].map(x=>x.value).sort().join('|');
+ const beforeRedraw=box(orderB);let redrawnTicks=null;
+ const redrawn=new Promise(resolve=>{const observer=new frame.contentWindow.MutationObserver(()=>{if(beforeRedraw.isConnected)return;observer.disconnect();redrawnTicks=tickedNow();untick(orderC);resolve();});observer.observe(doc.body,{childList:true,subtree:true});});
+ untick(orderA);untick(orderB);await redrawn;
+ state=await settle(()=>db.load(sessionId),s=>JSON.stringify(s?.r4?.generation?.current_selected_item_ids)===JSON.stringify([orderD]));
+ await wait(400);state=await db.load(sessionId);
+ check(JSON.stringify(state.r4.generation.current_selected_item_ids)===JSON.stringify([orderD]),'C-11-ORDER A・B を外し、最初の保存の直後に C を外すと、保存されるのは D だけ ('+JSON.stringify(state.r4.generation.current_selected_item_ids)+', redrawn '+redrawnTicks+')');
+ check(tickedNow()===orderD,'C-11-ORDER 画面の印も D だけ ('+tickedNow()+')');
+ await load();await until(()=>doc.querySelectorAll('input[name="menu-item"]').length===11);
+ check(tickedNow()===orderD,'C-11-ORDER 再読み込みの後も、実行メニューに残るのは D だけ ('+tickedNow()+')');
+ {const element=box(orderC);element.checked=true;element.dispatchEvent(new Event('change',{bubbles:true}));}
+ state=await settle(()=>db.load(sessionId),s=>s?.r4?.generation?.current_selected_item_ids?.length===2);await until(()=>doc.querySelectorAll('input[name="menu-item"]:checked').length===2);
  await change('execution-mode','CATEGORY_BATCH');await click('start-training',()=>doc.getElementById('stage-02'));
  check(doc.defaultView.scrollY===0,'Revision 4 stage transition starts at heading');
  check(doc.querySelectorAll('#stage-menu-list input[type="radio"]').length===2,'R4-02-01 Stage 02 shows all selected menu items');

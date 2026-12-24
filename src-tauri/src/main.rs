@@ -23,7 +23,7 @@ use imported_packs::{ImportedPackIds, imported_pack_ids_in};
 
 /// How this build is signed, set by the signed build (scripts/prepare_desktop_assets.mjs reads the same value).
 const CODE_SIGNING: &str = match option_env!("SAKU_CODE_SIGNING") { Some(mode) => mode, None => "UNSIGNED" };
-const APP_VERSION: &str = "0.1.0-beta.13";
+const APP_VERSION: &str = "0.1.0-beta.14";
 const CONFIG_FILE: &str = "desktop-host.json";
 const MAX_PACKAGE_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_ARCHIVE_ENTRY_BYTES: usize = 32 * 1024 * 1024;

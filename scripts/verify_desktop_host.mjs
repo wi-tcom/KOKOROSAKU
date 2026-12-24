@@ -148,7 +148,7 @@ const samplePackWiring = (html, app, conf) => {
   const problems = [];
   if (!/id="viewer-import-file">[^<]*<\/button>\s*<button type="button" id="viewer-import-samples">/.test(html)) problems.push("01 has no sample button beside 個別インポート");
   if (!/\$\("viewer-import-samples"\)\.addEventListener\("click", importSamples\)/.test(app)) problems.push("the sample button is not wired");
-  if (!/async function importSamples\(\) \{\s*try \{ handOffImport\(await invoke\("import_bundled_sample_pack"\)\)/.test(app)) problems.push("the sample button does not use the host's pack intake");
+  if (!/async function importSamples\(\) \{\s*try \{[\s\S]*?await invoke\("import_bundled_sample_pack"\)[\s\S]*?handOffImport\(result\);/.test(app)) problems.push("the sample button does not use the host's pack intake");
   if (!/button\.disabled = !\(nativeEnabled && samplesAvailable\)/.test(app)) problems.push("the sample button is not off when imports are off or the pack is missing");
   if (conf?.bundle?.resources?.["../desktop/resources/samples/saku-pack-sample-1.2.0.zip"] !== "samples/saku-pack-sample-1.2.0.zip") problems.push("the sample pack is not a bundle resource");
   return problems;
@@ -161,6 +161,60 @@ const samplePackWiring = (html, app, conf) => {
     ["always enabled", [html, app.replace("button.disabled = !(nativeEnabled && samplesAvailable)", "button.disabled = false"), config]],
     ["not bundled", [html, app, { ...config, bundle: { ...config.bundle, resources: {} } }]],
   ]) assert.ok(samplePackWiring(...broken).length > 0, `falsification: ${label} is caught`);
+}
+// 結果 1314 (2026-12-02): before a Workspace is chosen, 「サンプルを読み込む」 leads to choosing or creating one and
+// then loads the samples; it no longer stops at WORKSPACE_REQUIRED with 「取り込まなかった」 in the history.
+// The two functions are taken from app.mjs as written and run against a stub host.
+{
+  const app = await read("desktop/app.mjs");
+  const samplesSource = source => {
+    const start = source.indexOf("async function chooseWorkspaceForSamples()");
+    const body = source.indexOf("async function importSamples()");
+    const end = body < 0 ? -1 : source.indexOf("\n}\n", body);
+    return start < 0 || end < 0 ? null : source.slice(start, end + 2);
+  };
+  const run = async (source, { ready, hostSays, picks }) => {
+    const calls = { invoke: 0, choose: 0, handed: [], statuses: [] };
+    const answers = [...hostSays], choices = [...picks];
+    const make = new Function("workspaceReady", "invoke", "chooseWorkspace", "handOffImport", "showStatus", "sampleWording", `${source}\nreturn importSamples;`);
+    const importSamples = make(ready,
+      async command => { assert.equal(command, "import_bundled_sample_pack"); calls.invoke += 1; return { status: answers.shift() ?? "IMPORTED" }; },
+      async () => { calls.choose += 1; return choices.shift() ?? false; },
+      result => calls.handed.push(result.status),
+      code => calls.statuses.push(code),
+      reason => reason);
+    await importSamples();
+    return calls;
+  };
+  const sampleFlowProblems = async source => {
+    if (!source) return ["importSamples / chooseWorkspaceForSamples are missing"];
+    const problems = [];
+    const firstRunPick = await run(source, { ready: false, hostSays: ["IMPORTED"], picks: [true] });
+    if (firstRunPick.choose !== 1 || firstRunPick.invoke !== 1 || firstRunPick.handed.join() !== "IMPORTED") problems.push(`no Workspace, folder chosen: the samples are not loaded after the choice (${JSON.stringify(firstRunPick)})`);
+    if (!firstRunPick.statuses.includes("WORKSPACE_FOR_SAMPLES")) problems.push("no Workspace: the screen does not say why the folder dialog opens");
+    const firstRunCancel = await run(source, { ready: false, hostSays: ["NOT_CONFIGURED"], picks: [false] });
+    if (firstRunCancel.invoke !== 0 || firstRunCancel.handed.length !== 0) problems.push(`no Workspace, cancelled: the host was still asked or a history row was made (${JSON.stringify(firstRunCancel)})`);
+    const ready = await run(source, { ready: true, hostSays: ["IMPORTED"], picks: [] });
+    if (ready.choose !== 0 || ready.invoke !== 1 || ready.handed.join() !== "IMPORTED") problems.push(`Workspace chosen: the folder dialog opened or the samples were not loaded (${JSON.stringify(ready)})`);
+    const stale = await run(source, { ready: true, hostSays: ["NOT_CONFIGURED", "IMPORTED"], picks: [true] });
+    if (stale.choose !== 1 || stale.invoke !== 2 || stale.handed.join() !== "IMPORTED") problems.push(`host says NOT_CONFIGURED: the refusal is handed on instead of the choice (${JSON.stringify(stale)})`);
+    const staleCancel = await run(source, { ready: true, hostSays: ["NOT_CONFIGURED"], picks: [false] });
+    if (staleCancel.handed.length !== 0) problems.push(`host says NOT_CONFIGURED, cancelled: a history row was made (${JSON.stringify(staleCancel)})`);
+    return problems;
+  };
+  const source = samplesSource(app);
+  assert.deepEqual(await sampleFlowProblems(source), [], "the sample button leads to a Workspace and then loads the samples");
+  const before = 'async function chooseWorkspaceForSamples() { return chooseWorkspace(); }\nasync function importSamples() {\n  try { handOffImport(await invoke("import_bundled_sample_pack")); }\n  catch (error) { showStatus("SAMPLE_PACK_UNAVAILABLE", sampleWording(String(error)), "error"); }\n}\n';
+  for (const [label, broken] of [
+    ["the β.13 button (stops at WORKSPACE_REQUIRED)", before],
+    ["no first check", source.replace("if (!workspaceReady && !(await chooseWorkspaceForSamples())) return;", "")],
+    ["no second chance", source.replace('if (result?.status === "NOT_CONFIGURED") {', 'if (false) {')],
+    ["cancel still loads", source.replace("if (!workspaceReady && !(await chooseWorkspaceForSamples())) return;", "if (!workspaceReady) await chooseWorkspaceForSamples();")],
+    ["no reason shown", source.replace('showStatus("WORKSPACE_FOR_SAMPLES"', 'void ("WORKSPACE_FOR_SAMPLES"')],
+  ]) assert.ok((await sampleFlowProblems(broken)).length > 0, `falsification: ${label} is caught`);
+  // chooseWorkspace says whether it switched, which the sample button reads.
+  const choose = app.slice(app.indexOf("async function chooseWorkspace()"), app.indexOf("\n}\n", app.indexOf("async function chooseWorkspace()")));
+  assert.ok(/status === "SWITCHED"\) \{[\s\S]*?return true;/.test(choose) && (choose.match(/return false;/g) || []).length === 3, "chooseWorkspace returns true only when it switched");
 }
 // The sample-mode Characters carry the 「サンプル」 badge (Owner 2026-09-24) on 01's
 // cards and in the detail, decided by the signed pack id, not by the name's 「※」.

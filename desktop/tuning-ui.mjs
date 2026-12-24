@@ -165,6 +165,8 @@ function renderDetail(itemId) {
   tabHint.textContent = TUNING_EXAMPLE_WORDS.tabHint.ja;
   const noText = document.createElement("p"); noText.id = "tuning-example-none"; noText.className = "tuning-hint"; noText.setAttribute("role", "note"); noText.hidden = true;
   noText.textContent = TUNING_EXAMPLE_WORDS.noText.ja;
+  // β.14 C-4・C-8 B-3 (結果 1357): for the pairs that carry one, the line that says where in ② and how, in place of the note.
+  const guide = document.createElement("p"); guide.id = "tuning-example-guide"; guide.className = "tuning-hint"; guide.setAttribute("role", "note"); guide.hidden = true;
   const actions = document.createElement("div"); actions.className = "actions";
   const preview = document.createElement("button"); preview.type = "button"; preview.id = "tuning-preview"; preview.textContent = "Before / After を見る";
   // L12 (Owner 結果 364): the button opens ② with this content; nothing changes until ② saves (D-1〜D-3, T-9).
@@ -180,7 +182,7 @@ function renderDetail(itemId) {
   const note = document.createElement("p"); note.id = "tuning-apply-note"; note.className = "tuning-hint"; note.hidden = sampleSubject;
   note.textContent = "押すと「②キャラクター編集」に移り、この内容が入力欄に入ります。保存するまで、キャラクターは変わりません。";
   label.append(select, input);
-  editor.append(label, tabHint, noText, actions, note);
+  editor.append(label, tabHint, noText, guide, actions, note);
 
   const diff = document.createElement("div"); diff.className = "tuning-diff"; diff.id = "tuning-diff"; diff.hidden = true;
   const status = document.createElement("p"); status.className = "tuning-status"; status.id = "tuning-status"; status.hidden = true;
@@ -206,7 +208,10 @@ function refreshExample() {
   if (none) input.value = "";
   $("tuning-preview").disabled = none;
   $("tuning-example-hint").hidden = none || !example.text;
-  $("tuning-example-none").hidden = !none;
+  const guide = none ? example.guide || "" : "";
+  $("tuning-example-none").hidden = !none || Boolean(guide);
+  $("tuning-example-guide").hidden = !guide;
+  $("tuning-example-guide").textContent = guide;
   $("tuning-diff").hidden = true;
   $("tuning-apply").disabled = sampleSubject || !none;
 }
@@ -226,7 +231,9 @@ function showDiff(entries) {
   const body = document.createElement("tbody");
   for (const change of preview.diff) {
     const tr = document.createElement("tr");
-    for (const value of [change.field, Array.isArray(change.before) ? change.before.join(" / ") || "（なし）" : String(change.before ?? "（なし）"), Array.isArray(change.after) ? change.after.join(" / ") : String(change.after)]) {
+    // A row (β.14 C-4・C-8 B-1) shows its text: the statement of a hard invariant, the trigger of a handoff condition.
+    const shown = value => (value && typeof value === "object" ? value.statement ?? value.trigger ?? JSON.stringify(value) : value);
+    for (const value of [change.field, Array.isArray(change.before) ? change.before.map(shown).join(" / ") || "（なし）" : String(change.before ?? "（なし）"), Array.isArray(change.after) ? change.after.map(shown).join(" / ") : String(change.after)]) {
       const td = document.createElement("td"); td.textContent = value; td.dataset.runtimeValue = ""; tr.append(td);
     }
     body.append(tr);

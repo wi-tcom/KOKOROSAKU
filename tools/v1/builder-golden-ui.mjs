@@ -1,5 +1,6 @@
 import { consumeHandoff } from "../unified-v1/handoff-binding.mjs";
-import { takeTuningHandoff, fieldsWithoutInput, TUNING_HANDOFF_KEY } from "../unified-v1/tuning-handoff.mjs";
+import { takeTuningHandoff, fieldsWithoutInput, tunedChanges, ROW_EDITOR_PATHS, LIST_EDITOR_PATHS, TUNING_HANDOFF_KEY } from "../unified-v1/tuning-handoff.mjs";
+import { FIELD_BY_PATH, localized } from "./semantic-registry.mjs";
 import { confirmDialog, choiceDialog, alertDialog } from "../unified-v1/confirm-dialog.mjs";
 import { confirmWording, fill } from "../unified-v1/confirm-wording.mjs";
 
@@ -133,7 +134,7 @@ const EN = new Map(Object.entries({
   "継続性を確認する項目":"Checked for continuity",
   "この内容で保存する":"Save this Character",
   "心が咲く — 表人格・1+7構造・境界・黒子接続・試験までを一枚で設計し、character.yaml と Character File（署名やパックを作るときの元になる JSON）を書き出す":"Design the public persona, 1+7 structure, boundaries, Human-backstage prerequisites, and tests on one screen; export character.yaml and the Character File (the JSON used as the source when you make a signature or a pack).",
-  "お品書き":"Tools","すべて畳む":"Collapse all","すべて広げる":"Expand all","同期":"Sync",
+  "お品書き":"Tools","言い切らない 1 行を足す":"Add a row to avoid flat answers","すべて畳む":"Collapse all","すべて広げる":"Expand all","同期":"Sync",
   "職能CSVを読み込む":"Import role CSV","この項目の詳しい説明":"Detailed help for this field","記入例（星野ルカ）を読み込む":"Load example (Hoshino Luka)",
   "テンプレート…":"Template…","テンプレートを読み込む":"Load template","character.yaml を読み込む":"Import character.yaml",
   "最初から":"Start over","新規作成":"New","Character.json":"Character.json","項目は空欄のままでも生成できます":"Blank fields are allowed for a draft.",
@@ -592,10 +593,10 @@ function receiveCharacterHandoff(){
       return {status:"REJECTED",reason:"TUNING_ADOPTION_FAILED"};
     const form=window.__saku_data?.();
     if(form) form._unified_source=JSON.parse(JSON.stringify(character));
-    const formPaths=(window.SAKU_UNIFIED.AUTHORITATIVE_FIELD_MAP||[]).map(entry=>entry.canonical);
+    const formPaths=[...(window.SAKU_UNIFIED.AUTHORITATIVE_FIELD_MAP||[]).map(entry=>entry.canonical),...ROW_EDITOR_PATHS,...LIST_EDITOR_PATHS];
     // L12 NG-1 (統括 案 (b)): this ② was opened from a tuning; leaving it without saving drops the working draft too.
     window.SAKU_OPENED_FROM_TUNING=true;
-    return {...result,tuning:{itemId:tuning.itemId,withoutInput:fieldsWithoutInput(tuning.fields,formPaths)},focusField:tuning.fields[0]||""};
+    return {...result,tuning:{itemId:tuning.itemId,withoutInput:fieldsWithoutInput(tuning.fields,formPaths),changes:tunedChanges(character,tuning.tuned,tuning.fields)},focusField:tuning.fields[0]||""};
   }
   return result;
 }
@@ -764,10 +765,20 @@ function buildAuthoringTop() {
     // asks (全消去の確認); this one used to ask first, so the Owner was asked twice.
     actions.append(reset);
   }
+  let saveControl = null;
   for (const id of desktopApp ? ["collapseAll", "expandAll", "saveUnifiedCharacter"] : ["saveUnifiedCharacter", "collapseAll", "expandAll"]) {
     const control = document.getElementById(id);
-    if (control) { control.hidden = false; actions.append(control); }
+    if (control) { control.hidden = false; actions.append(control); if (id === "saveUnifiedCharacter") saveControl = control; }
   }
+  // β.14 C-2 A (Owner 結果 1357, 案の紙 2026-12-03 の A): puts the standard 「人に任せる条件」 row (約束 6) in and moves to it;
+  // when the row is there, only moves to it.
+  const standardHandoff = document.createElement("button");
+  standardHandoff.type = "button"; standardHandoff.id = "standardHandoffTop"; standardHandoff.className = "btn-sm";
+  standardHandoff.textContent = "言い切らない 1 行を足す";
+  standardHandoff.addEventListener("click", () => window.SAKU_FROZEN_IA?.putStandardHandoff?.());
+  // 統括② の照らし (2026-12-04): 「この内容で保存する」 closes the row, so the way to add content sits before it. (The box is not
+  // in the document yet, so the save button is the one taken above, not looked up again.)
+  if (desktopApp && saveControl) actions.insertBefore(standardHandoff, saveControl); else actions.append(standardHandoff);
   box.append(actions);
 
   // Messages belong with the work they describe, not above the whole page.
@@ -813,6 +824,116 @@ function focusHandedField(handoff){
   notice.dataset.handedFocus=canonical;
 }
 
+// ── β.14 C-5 (Owner 結果 1357「全部推奨で」, 案 C; L43, Owner 結果 432) ─────────────────────────────────────────────
+// What the tuning changed: a list under the notice (A: the field's name, before and after; the name moves to the field) and a
+// mark on each changed field (B: an outline and 「調整で変更」, which shows the value before). Both stay until the Character
+// is saved or ② is left. A list shows only the values the tuning added (「足した値」).
+let tunedFieldChanges=[];
+let tunedMarkObserver=null;
+const tunedText=(ja,en)=>locale==="en-US"?en:ja;
+const tunedLabel=path=>localized(FIELD_BY_PATH.get(path)?.label,locale==="en-US"?"en":"ja")||path;
+function tunedFieldHost(path){
+  return [...document.querySelectorAll("main.form [data-canonical-path]")].find(element=>element.dataset.canonicalPath===path)||null;
+}
+function moveToTunedField(path){
+  const host=tunedFieldHost(path); if(!host) return;
+  const chapter=host.closest("section.chapter");
+  if(chapter&&chapter.classList.contains("is-closed")){chapter.classList.remove("is-closed");chapter.querySelector("h2")?.setAttribute("aria-expanded","true");}
+  host.scrollIntoView({block:"center"});
+  const input=host.querySelector("[data-path]")||host.querySelector("textarea,input,select");
+  if(input) input.focus({preventScroll:true}); else { host.tabIndex=-1; host.focus({preventScroll:true}); }
+}
+function tunedPairs(change){
+  return change.kind==="ADDED"
+    ? change.added.map(value=>[tunedText("足した値","Added"),value])
+    : [[tunedText("変更前","Before"),change.before],[tunedText("変更後","After"),change.after]];
+}
+function tunedValueList(change){
+  const list=document.createElement("dl"); list.className="tuning-changed-values";
+  for(const [term,value] of tunedPairs(change)){
+    const dt=document.createElement("dt"); dt.textContent=term;
+    const dd=document.createElement("dd"); dd.textContent=value===""?tunedText("（空欄）","(empty)"):value;
+    list.append(dt,dd);
+  }
+  return list;
+}
+function renderTunedChangeList(){
+  document.getElementById("tuningChangedFields")?.remove();
+  if(!tunedFieldChanges.length) return;
+  const box=document.createElement("div"); box.id="tuningChangedFields"; box.className="tuning-changed-fields";
+  const head=document.createElement("p"); head.className="tuning-changed-head"; head.textContent=tunedText("調整で変わった欄","Fields changed by the adjustment");
+  const list=document.createElement("ul");
+  for(const change of tunedFieldChanges){
+    const item=document.createElement("li"); item.dataset.tunedField=change.field;
+    let name;
+    if(tunedFieldHost(change.field)){
+      name=document.createElement("button"); name.type="button"; name.className="btn-sm tuning-changed-name";
+      name.addEventListener("click",()=>moveToTunedField(change.field));
+    }else{
+      name=document.createElement("span"); name.className="tuning-changed-name";
+    }
+    name.textContent=tunedLabel(change.field);
+    item.append(name,tunedValueList(change));
+    list.append(item);
+  }
+  box.append(head,list);
+  const notice=document.getElementById("desktopHandoffNotice");
+  if(notice) notice.after(box); else adoptAuthoringMessage(box);
+}
+function markTunedFields(){
+  for(const change of tunedFieldChanges){
+    const host=tunedFieldHost(change.field); if(!host) continue;
+    host.classList.add("tuning-changed");
+    host.dataset.tunedChange=change.kind;
+    if(host.querySelector(":scope > .tuning-changed-badge")) continue;
+    const badge=document.createElement("button"); badge.type="button"; badge.className="btn-sm tuning-changed-badge";
+    badge.textContent=tunedText("調整で変更","Changed by the adjustment"); badge.setAttribute("aria-expanded","false");
+    badge.addEventListener("click",()=>{
+      const open=host.querySelector(":scope > .tuning-changed-detail");
+      if(open){ open.remove(); badge.setAttribute("aria-expanded","false"); return; }
+      const detail=tunedValueList(change); detail.classList.add("tuning-changed-detail");
+      badge.after(detail); badge.setAttribute("aria-expanded","true");
+    });
+    const title=host.querySelector(":scope > label, :scope > h3");
+    if(title) title.after(badge); else host.prepend(badge);
+  }
+}
+function clearTunedChanges(){
+  tunedFieldChanges=[];
+  tunedMarkObserver?.disconnect(); tunedMarkObserver=null;
+  document.getElementById("tuningChangedFields")?.remove();
+  for(const host of document.querySelectorAll(".tuning-changed")){ host.classList.remove("tuning-changed"); delete host.dataset.tunedChange; }
+  for(const element of document.querySelectorAll(".tuning-changed-badge, .tuning-changed-detail")) element.remove();
+}
+function showTunedChanges(handoff){
+  const changes=handoff&&handoff.status==="ACCEPTED"&&handoff.tuning?Array.isArray(handoff.tuning.changes)?handoff.tuning.changes:[]:[];
+  if(!changes.length) return;
+  tunedFieldChanges=changes;
+  renderTunedChangeList();
+  markTunedFields();
+  // The chapters are drawn again (language, row edits); the marks follow them.
+  const formElement=document.querySelector("main.form");
+  if(formElement&&typeof MutationObserver==="function"){
+    let queued=false;
+    tunedMarkObserver=new MutationObserver(()=>{ if(queued||!tunedFieldChanges.length) return; queued=true; queueMicrotask(()=>{ queued=false; markTunedFields(); }); });
+    tunedMarkObserver.observe(formElement,{childList:true,subtree:true});
+  }
+}
+if(typeof window!=="undefined"){
+  window.addEventListener("saku-character-saved",clearTunedChanges);
+  // β.14 keying round 2 K-21 (2026-12-24): after ②'s 新規作成 the form is a new Character. The notice still named the one
+  // opened before (「… を編集しています。下の入力欄はこのキャラクターから反映しました。…」), so it goes, with the marks of a tuning.
+  window.addEventListener("saku-new-character-started",()=>{
+    document.getElementById("desktopHandoffNotice")?.remove();
+    clearTunedChanges();
+  });
+  window.addEventListener("saku-ui-locale-changed",()=>{
+    if(!tunedFieldChanges.length) return;
+    for(const element of document.querySelectorAll(".tuning-changed-badge, .tuning-changed-detail")) element.remove();
+    renderTunedChangeList(); markTunedFields();
+  });
+}
+
 function authoringHasContent() {
   for (const field of document.querySelectorAll("[data-path]")) {
     if (field.type === "checkbox") continue;
@@ -829,7 +950,7 @@ announceHandoff(incomingCharacterHandoff);
 // After the page has settled: the notice is moved into the messages area once the form is built, and a moved element
 // loses the focus.
 {
-  const settle=()=>setTimeout(()=>focusHandedField(incomingCharacterHandoff),0);
+  const settle=()=>setTimeout(()=>{ showTunedChanges(incomingCharacterHandoff); focusHandedField(incomingCharacterHandoff); },0);
   if(document.readyState==="complete") settle(); else window.addEventListener("load",settle,{once:true});
 }
 /* Desktop 専用の読み込み操作は「①キャラクター選択」にある。

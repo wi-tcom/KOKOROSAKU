@@ -120,6 +120,16 @@ export function updateDraft(character, { openedShape } = {}) {
   }));
 }
 
+/**
+ * The form the working draft was opened with, as the draft recorded it: { opened }, or null when there is no draft.
+ * `opened` is null for a draft written before that was recorded. ② compares a resumed draft with it (結果 1846).
+ */
+export function draftOpened() {
+  const draft = parse(readRaw(DRAFT_KEY));
+  if (!draft || !draft.character) return null;
+  return { opened: typeof draft.opened === "string" ? parse(draft.opened) : null };
+}
+
 /** True when the working draft differs from what was opened. */
 export function isDirty() {
   const draft = parse(readRaw(DRAFT_KEY));
