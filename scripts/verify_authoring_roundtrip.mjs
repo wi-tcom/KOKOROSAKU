@@ -13,8 +13,9 @@
 //      the 64 catalogue); locator mismatches 0; the authoring validator accepts
 //   B. with the revision bump (what Save does) only identity.character_revision differs
 //   C. edits: in-place statement edit keeps the index; a new invariant is
-//      appended and its locator resolves; base rows the form omitted survive
-//      in place; Seat 8 refs keep their locator; relocateRequirementRefs re-points by id
+//      appended and its locator resolves; a base row the form took out stays
+//      out with its references (結果 1321 C-1); Seat 8 refs keep their locator;
+//      relocateRequirementRefs re-points by id
 //   D. the module on main reproduces the defect on sample-wit-guide (8 mismatches)
 //   E. headless Chrome: the real Builder screen, handed 「WI-T ガイド」, saves
 //      without change — no alert, saved Character has 0 mismatches and equals
@@ -108,7 +109,7 @@ function scan(label, iterable, { expectBytes = false } = {}) {
     check(r.n >= 6, `A: Canonical OSS samples — ${r.n} Characters read`);
     equal(r.problems.length, 0, `A: Canonical OSS samples — identical, byte-identical where single-file (${r.bytes}/${r.bytesChecked}), 0 mismatches, valid${r.problems.length ? `\n${r.problems.join("\n")}` : ""}`);
   } else skipped.push("A: sibling Canonical repository absent");
-  const corpus = process.env.SAKU_LOCATOR_CORPUS || path.resolve(ROOT, "../../ClaudeCode/codex-handoff-20260911");
+  const corpus = process.env.SAKU_LOCATOR_CORPUS || path.resolve(ROOT, "../saku-locator-corpus");
   for (const [rel, label, expectBytes] of [["catalog64-unified-v1/characters", "catalog64 (118 sold Characters)", true], ["catalog64-pack/packs-3way-production", "sold packs (json + zip)", false], ["catalog64-pack/subscriber-pack-production", "subscriber pack", false]]) {
     const dir = path.join(corpus, rel);
     if (!existsSync(dir)) { skipped.push(`A: ${rel} absent`); continue; }
@@ -140,11 +141,14 @@ function scan(label, iterable, { expectBytes = false } = {}) {
   equal(JSON.stringify(out.conformance_expectations.must_preserve_refs), JSON.stringify(source.conformance_expectations.must_preserve_refs), "C: existing refs keep their locators");
   equal(out.conformance_expectations.continuity_refs.at(-1).locator, "/character_core/hard_invariants/3", "C: the new ref's locator is re-pointed by id");
   equal(U.conformanceLocatorMismatches(out).length, 0, "C: 0 mismatches after adding an invariant");
-  // a base row the form omitted survives in place (existing retention semantics)
+  // a base row the form took out (②'s 「削除」) stays out, with its references; the others keep their order and their
+  // locators resolve (結果 1321 C-1: until then the row was retained and came back on save)
   form = A.fromUnifiedCharacter(source);
   form.unified.hard_invariants = form.unified.hard_invariants.filter(i => i.id !== "INV-OSS-C90-1");
   out = A.toUnifiedCharacter(form, source, { bumpRevision: false });
-  equal(ids(out).join(","), ids(source).join(","), "C: a base row omitted by the form is retained in place (no silent removal)");
+  equal(ids(out).join(","), ids(source).filter(id => id !== "INV-OSS-C90-1").join(","), "C: a base row the form took out stays out; the others keep their order");
+  equal(Object.values(out.conformance_expectations).flat().filter(ref => ref.requirement_id === "INV-OSS-C90-1").length, 0, "C: references to the row taken out go with it");
+  equal(U.conformanceLocatorMismatches(out).length, 0, "C: locators resolve after a row is taken out");
   // form rows reordered → base order wins, locators still resolve
   form = A.fromUnifiedCharacter(source);
   form.unified.hard_invariants.reverse();

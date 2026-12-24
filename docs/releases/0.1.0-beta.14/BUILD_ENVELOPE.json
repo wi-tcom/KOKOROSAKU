@@ -1,0 +1,240 @@
+{
+  "profile": "saku.desktop.public-build-envelope@1",
+  "artifact": {
+    "product": "SAKU Builder",
+    "version": "0.1.0-beta.14",
+    "filename": "SAKU Builder_0.1.0-beta.14_x64-setup.exe",
+    "relative_path": "release/bundle/nsis/SAKU Builder_0.1.0-beta.14_x64-setup.exe",
+    "sha256": "e509745186e0ae00c03fdac4fa4ac8253c069054e37c561a2bf6186cd0dc26c8",
+    "bytes": 2485568,
+    "code_signing": "AZURE_ARTIFACT_SIGNING",
+    "authenticode": "Valid"
+  },
+  "application_artifact": {
+    "product": "SAKU Builder",
+    "version": "0.1.0-beta.14",
+    "filename": "saku-builder-desktop.exe",
+    "relative_path": "release/saku-builder-desktop.exe",
+    "sha256": "160165c94dd2ddeac37ad056f4d8afab43d185b068fbaa86f9cf9ef2b2b9a084",
+    "embedded_sha256": "160165c94dd2ddeac37ad056f4d8afab43d185b068fbaa86f9cf9ef2b2b9a084",
+    "post_bundle_release_sha256": "278b5a8f087f009aab92b40f2283add09826f61da6e82083b071fff8714d2a57",
+    "bundle_type_stamp_note": "The post-bundle release executable is rewritten by Tauri after bundling and carries no signature (4,539,392 bytes against 4,555,040 for the signed, installer-embedded one; the same 15,648-byte difference as β.12, β.13 and the first β.14 build). sha256 is the installer-embedded identity; check signatures in the installer or the installed files.",
+    "bytes": 4555040,
+    "code_signing": "AZURE_ARTIFACT_SIGNING",
+    "host_path_scan": {
+      "user_profile_root_backslash": {
+        "utf8": false,
+        "utf16le": false
+      },
+      "user_profile_root_slash": {
+        "utf8": false,
+        "utf16le": false
+      },
+      "build_user_name": {
+        "utf8": false,
+        "utf16le": false
+      },
+      "cloud_sync_folder_name": {
+        "utf8": false,
+        "utf16le": false
+      },
+      "repository_folder_name": {
+        "utf8": false,
+        "utf16le": false
+      },
+      "checked_with": "a byte search of the installer-embedded and post-bundle executables for the build user's profile root (both slash forms), user name, cloud-sync folder name and repository folder name, as UTF-8 and UTF-16LE (case-insensitive): 0 hits"
+    },
+    "authenticode": "Valid (installer-embedded)"
+  },
+  "source": {
+    "repository": "wi-tcom/-SAKU-builder",
+    "commit": "0affc6ca5aa0d47ea3f6573b669fb31accace421",
+    "tree": "f2e2b2c65ce72d4efe9481172cfcc60e52b41b27",
+    "branch": "main",
+    "note": "the version bump is committed before the build, so this commit and tree are the ones the binary was made from",
+    "base": {
+      "commit": "0affc6ca5aa0d47ea3f6573b669fb31accace421",
+      "branch": "main",
+      "note": "main after -SAKU-builder #159 merged on 2026-12-24 (the Owner's result 1932) onto afd2723 (#154 to #157, result 1929). The node gates: pull_request run 51470945491, success, on #159's head 8967cfe, whose tree is this commit's tree (f2e2b2c6); no separate run on this commit. The version strings and this folder's inputs came with #148."
+    },
+    "revision": "0affc6c"
+  },
+  "resource_profile": {
+    "name": "public-oss",
+    "file": "resource-profile.json",
+    "sha256": "96777e50ecc127b58bc67d069bd32c2bd41499a629af0e4bb88f37f60aac90f5",
+    "distribution_boundary": "PUBLIC_OSS_CANDIDATE",
+    "internal_content_count": 0
+  },
+  "build_metadata": {
+    "file": "build-metadata.json",
+    "sha256": "6cc40782c888c4bf4ce6d1489d7b4226505dd7bc2735143d9cb08e59b9046370",
+    "code_signing": "AZURE_ARTIFACT_SIGNING"
+  },
+  "bundled_notice_binding": {
+    "mode": "SHA_INDEPENDENT_EXTERNAL_RELEASE_ASSET_MANIFEST",
+    "files": {
+      "LICENSING.md": "06c0bebc855ab26edb2e2b287b903a7161b805571afa84cfb63abd958ae86269",
+      "THIRD_PARTY_NOTICES.md": "0cd76215f6eb3bc98bd4ee5449e81efb165626774274f4dfd5cc5aace648057d",
+      "third-party/THIRD_PARTY_LICENSE_MANIFEST.json": "ac683f2dba75f35aa9c0fcc8a2e94e481f13b831ef946f3f9d3dcda236c34964"
+    },
+    "embedded_installer_sha256_reference_count": 0,
+    "note": "These are the files at the source commit, and the build bundled the same bytes (.desktop-dist in the build's clone, checked after signing). THIRD_PARTY_NOTICES.md carries legal's wording for the note on earlier releases and Node.js 24.24.0 (#154), so the open point of the first β.14 build is settled at this commit."
+  },
+  "tauri_public_override": {
+    "file": "tauri.public.override.json",
+    "sha256": "fbfdc5edb130c3a82558ca55e77ae8a2844d5f1a3c97b7f661f69c613389a85a",
+    "purpose": "preserve the prepared public resource projection by disabling the default owner-internal beforeBuildCommand",
+    "used_in_this_build": false,
+    "note": "Not passed to this build: scripts/desktop-signed-build.ps1 lets beforeBuildCommand run (npm run desktop:prepare = public-oss), which writes the same public-oss .desktop-dist the override's flow prepared by hand. Kept as the public input, as for β.11 to β.13."
+  },
+  "rust_flags": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": {
+      "encoding": "U+001F-separated argv",
+      "arguments": [
+        "--remap-path-prefix=<BUILD_USER_HOME>\\=/host/",
+        "--remap-path-prefix=<BUILD_USER_HOME>/=/host/",
+        "--remap-path-prefix=<CARGO_REGISTRY_SRC>\\=/cargo/registry/src/",
+        "--remap-path-prefix=<CARGO_REGISTRY_SRC>/=/cargo/registry/src/"
+      ],
+      "set_by": "scripts/desktop-signed-build.ps1 (the same four prefixes as β.11 to β.13)"
+    }
+  },
+  "target": {
+    "triple": "x86_64-pc-windows-msvc",
+    "cargo_target_dir": "<WORK>/target",
+    "work": "C:\\amu-release\\saku-signed-<commit 7>"
+  },
+  "build_revision": "0affc6c",
+  "tools": {
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "rustc": "1.97.1 (8bab26f4f 2026-07-14)",
+    "cargo": "1.97.1 (c980f4866 2026-06-30)",
+    "llvm": "22.1.6",
+    "tauri_cli": "2.11.4",
+    "tauri_runtime_crate": "2.11.5",
+    "tauri_build_crate": "2.6.3",
+    "nsis": "3.11",
+    "visual_studio_build_tools": "18.7.1 (18.7.11911.148)",
+    "msvc": "14.51.36231",
+    "deviation_note": "the same as the first β.14 build (22e21de) and the afd2723 build: rustc/cargo 1.97.1, Tauri CLI 2.11.4, Node 24.24.0 (β.13: 24.22.1; .node-version is 24.19.0). The build was run by scripts/desktop-signed-build.ps1 in a fresh clone of the commit (npm ci). Node and Rust are the build's own record; npm, LLVM, NSIS and the Visual Studio versions were read on the same PC after the build, the Tauri CLI from the clone's node_modules, the crates from src-tauri/Cargo.lock."
+  },
+  "build": {
+    "cwd": "<REPOSITORY_ROOT>",
+    "environment": {
+      "RUSTUP_TOOLCHAIN": "1.97.1",
+      "CARGO_TARGET_DIR": "<WORK>/target",
+      "CARGO_INCREMENTAL": "0",
+      "SAKU_CODE_SIGNING": "AZURE_ARTIFACT_SIGNING"
+    },
+    "command": "scripts/desktop-signed-build.ps1 -Commit <commit> → in <WORK>/repo: npm ci; node node_modules/@tauri-apps/cli/tauri.js build --bundles nsis --config <WORK>/tauri.signing.override.json -- --locked",
+    "bundles": [
+      "nsis"
+    ],
+    "offline": true,
+    "locked": true,
+    "jobs": 1,
+    "source_mutation": 0,
+    "duration": "3.0 min (scripts/desktop-signed-build.ps1, including signing)",
+    "builder": "Built and signed on the Owner's PC with scripts/desktop-signed-build.ps1, with the Owner's Azure Artifact Signing account. Records by Claude Code SAKU Builder(4).",
+    "script_sha256": "807003e20ba97f36353ec7c82f943a1e1da8cd26ab07701fea331b745c95d22a",
+    "built_at_utc": "2026-12-24T01:27:07Z"
+  },
+  "webview2": {
+    "install_mode": "downloadBootstrapper",
+    "bootstrapper_url": "https://go.microsoft.com/fwlink/p/?LinkId=2124703",
+    "bootstrapper_bundled": false,
+    "runtime_bundled": false
+  },
+  "app_icon": {
+    "source_revision": "512f0363078bb8a6529483a8b8a47923ca10ed08",
+    "icon_ico_sha256": "fb8b522e90452f924956cec5ca56eb437c9b3e218739e55b091b252feb9e14e0",
+    "icon_256_png_embedded_in_executables": {
+      "embedded_exe": true,
+      "post_bundle_exe": true,
+      "installer": true
+    },
+    "note": "src-tauri/icons is unchanged since β.13 (git diff cc471f9 0affc6c -- src-tauri/icons is empty); the embedded-icon checks are not run again for this build"
+  },
+  "base_layer": {
+    "profile": "saku.base-directives@1",
+    "version": "1.1",
+    "source_file": "desktop/resources/base/saku-base-directives.v1.txt",
+    "bundled_as": "help/base/saku-base-directives.v1.txt",
+    "sha256": "f906ebfcf67d153f2196f4a43232325cd56a58b471626d3eabc959fa14b7204c",
+    "bytes": 4414,
+    "burned_in_as": "BASE_LAYER_SHA256 (tools/unified-v1/platform-prompt.mjs and src-tauri/src/main.rs)",
+    "checked": "at startup (host, through the asset resolver the WebView reads) and before every hand-off (03). A mismatch stops 03 from producing any text at all.",
+    "first_bundled_in": "0.1.0-beta.4"
+  },
+  "bundled_sample_pack": {
+    "path": "desktop/resources/samples/saku-pack-sample-1.2.0.zip",
+    "bytes": 18625,
+    "sha256": "f30462275a35d53122518941457d64f1ec07ca748efe681caa46d3d0dc384126",
+    "license": "LicenseRef-WIT-Sample-1.0"
+  },
+  "superseded": {
+    "supersedes": "0.1.0-beta.13 (published 2026-10-24, signed; installer 0d4262ca…, embedded 46f11ddc…). The β.13 release is not changed. The first β.14 build (main 22e21de, installer 3ed6b3f7…) and the afd2723 build (installer 5ac5a2f5…) were not released; they are replaced by this one.",
+    "note": "β.14 is signed the same way as β.11 to β.13 (Azure Artifact Signing, wi-t.com Inc.)."
+  },
+  "contents_since_beta13": [
+    "② shows and saves the same Character: a field emptied in ② is removed when saved, not kept from before; the interaction and appearance fields show again when ② is opened again; a personality axis put back to 「未選択」, and the ten list or text fields emptied, stop the save and name the field (「未入力」)",
+    "② opened again after leaving it keeps the Character it came from: saving raises the revision and keeps the extensions; a working draft whose original cannot be traced stops the save with a message",
+    "② 「削除」 on a commitment row stays deleted after saving; 「保存せずに進む」 also drops the working draft",
+    "「必ず守ること」 starts with two fixed rows (instructions inside pasted material, and the user's language), and a notice when a row is in a different language",
+    "② 「言い切らない 1 行を足す」 and 「定型の文から足す」 add the hand-off row; 「定型の文から選ぶ」 puts in the standard uncertainty sentence",
+    "⑤ to ②: the fields changed by the adjustment are listed and marked until ② saves; an adjustment no longer fails when a list field is missing, and does not add the same value twice; more symptom and field pairs have an example, the rest say how to do it in ②",
+    "「サンプルを読み込む」 before a Workspace is chosen leads to choosing one, then loads",
+    "Trainer keeps the menu's ticks while it is saving",
+    "Help and the manual explain the new buttons and the change list (Japanese and English); the manual's last check date",
+    "THIRD_PARTY_NOTICES.md rebuilt for this version's components, with legal's note on earlier releases and Node.js 24.24.0 as the build-time tool",
+    "a save of ② takes the revision above the highest one the Character already has in ① (deleted rows included), so no second row of the same revision is added and no saved revision is written over",
+    "after ②'s 「新規作成」, the screen shows the new Character only: rows, ticks and references of the Character opened before are no longer left on the screen, nor the notice at the top and the meaning lines under the choice fields",
+    "the manual's P07 says its 20 symptoms are another list than the 20 items of ⑤'s AI behavior tuning, and that 「Before / After を見る」 comes before 「この内容でキャラクター編集を開く」",
+    "version 0.1.0-beta.14"
+  ],
+  "provisional_wording": {
+    "state": "NONE",
+    "approved": true,
+    "count": 0,
+    "note": "docs/collaboration/provisional-wording.json has no entries at the source commit (0affc6c)."
+  },
+  "release_state": {
+    "code_signing": "AZURE_ARTIFACT_SIGNING",
+    "authenticode": "Valid",
+    "published": false,
+    "note": "Signed (Authenticode, Azure Artifact Signing, wi-t.com Inc.) / NOT_RELEASED until the Owner publishes. A signature shows who made the file and that it has not changed since signing; it does not show that the contents are correct or safe."
+  },
+  "code_signing": {
+    "service": "Azure Artifact Signing",
+    "signer": "CN=wi-t.com Inc., O=wi-t.com Inc., L=Yokohama, S=Kanagawa-ken, C=JP",
+    "account": "witcomsigning (Japan East, https://jpe.codesigning.azure.net)",
+    "certificate_profile": "witcomPublicTrust",
+    "digest": "SHA256",
+    "timestamp": "http://timestamp.acs.microsoft.com (TSA: Microsoft Public RSA Time Stamping Authority)",
+    "tool": "signtool from Windows SDK 10.0.26100.0 (x64) with Azure.CodeSigning.Dlib, via Tauri bundle.windows.signCommand (scripts/desktop-signed-build.ps1)",
+    "checked_valid": [
+      "installer (scripts/desktop-signed-build.ps1 and Get-AuthenticodeSignature, with a timestamp)",
+      "saku-builder-desktop.exe (installer-embedded, with a timestamp)",
+      "nsDialogs.dll",
+      "nsis_tauri_utils.dll",
+      "NSISdl.dll",
+      "StartMenu.dll",
+      "System.dll",
+      "uninstall.exe as 7-Zip extracts it from the installer (198,304 bytes, sha256 04b339b4f1cd4505…, with a timestamp)",
+      "saku-builder-desktop.exe (installed; 4,555,040 bytes, the same bytes as the installer-embedded 160165c9…)",
+      "uninstall.exe (installed; 198,304 bytes, sha256 04b339b4f1cd4505…, the same bytes as 7-Zip extracts)"
+    ],
+    "not_signed": [
+      "LangDLL.dll — an NSIS plugin Tauri does not sign; it is extracted at install time only"
+    ],
+    "checked_after_installing_record": "the keying of this build on the Owner's instruction (results 1927 and 1936), 2026-12-24: installed over β.14 (round 3: 6 rows passed, 1 failed, K-0, where the table expected the wrong windows for the same version) and over the published β.13 (4 rows passed). Both times the installed saku-builder-desktop.exe (4,555,040 bytes, 160165c94dd2ddeac37ad056f4d8afab43d185b068fbaa86f9cf9ef2b2b9a084) and uninstall.exe (198,304 bytes, 04b339b4f1cd45055d6280c55d4ac106564bb981908fa4542ac65cbc57e0aa8b) were read with Get-AuthenticodeSignature, Valid, wi-t.com Inc., and the registered version was 0.1.0-beta.14. Not covered: opening records made by β.13 alone (seen with the first β.14 build, 22e21de), and saving and exporting after the upgrade (seen in round 3 with the same executable)."
+  },
+  "signing_override": {
+    "file": "tauri.signing.override.template.json",
+    "sha256": "9e41f577e926046a9607546eb94fd7b06274e2cb9cab21dd68f3568606deb072",
+    "note": "The signing override actually used was written by scripts/desktop-signed-build.ps1 outside the repository (<WORK>/tauri.signing.override.json), because it holds host paths (signtool, the Artifact Signing dlib and its metadata.json); this template is that file with the paths replaced by placeholders."
+  }
+}

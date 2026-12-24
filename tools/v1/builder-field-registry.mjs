@@ -3,7 +3,7 @@
 // this registry means NOT_DETERMINED, never permission to infer a location.
 
 export const BUILDER_FIELD_REGISTRY_VERSION = 'saku.builder-field-registry@1';
-export const REGISTRY_BUILDER_REVISION = 'tools/saku-builder.html@sha256:10547BBB424D8C5C6C356B8B70643E28C29F2A48630865E0CBEB8D46BCB4AD00';
+export const REGISTRY_BUILDER_REVISION = 'tools/saku-builder.html@sha256:F8B1234FB48FA278C9AFF8BBB46A815D469C6DC7ECB69EE4E366DEFEF017E9FB';
 
 export const BUILDER_FIELD_REGISTRY = Object.freeze([
   Object.freeze({

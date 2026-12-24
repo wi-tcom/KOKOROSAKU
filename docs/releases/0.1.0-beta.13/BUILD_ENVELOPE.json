@@ -217,12 +217,14 @@
       "nsis_tauri_utils.dll",
       "NSISdl.dll",
       "StartMenu.dll",
-      "System.dll"
+      "System.dll",
+      "uninstall.exe (installed over β.12 in the Owner's keying, result 431; 198,312 bytes, sha256 cbcee939fdf1beff…, with a timestamp)",
+      "saku-builder-desktop.exe (installed; the same bytes as the installer-embedded 46f11ddc…, with a timestamp)"
     ],
     "not_signed": [
       "LangDLL.dll — an NSIS plugin Tauri does not sign; it is extracted at install time only"
     ],
-    "checked_after_installing_record": "pending: the Owner's keying of this build (uninstall.exe and the installed saku-builder-desktop.exe)"
+    "checked_after_installing_record": "the Owner's keying of this build (result 431, NG 0); the installed files read with Get-AuthenticodeSignature on 2026-10-24, Valid, wi-t.com Inc."
   },
   "signing_override": {
     "file": "tauri.signing.override.template.json",

@@ -1,28 +1,28 @@
 {
   "format": "wi-t.kokorosaku-release-asset-manifest.v1",
-  "version": "v0.1.0-beta.13",
+  "version": "v0.1.0-beta.14",
   "state": "CANDIDATE_NOT_RELEASED",
   "publication_source": {
     "repository": "wi-tcom/-SAKU-builder",
-    "exact_revision": "0bb046ed41da25595b1f311f5b346bf6721ef370",
-    "tree": "eaa1ebb555f71605925cc32cce5e52223caf677c"
+    "exact_revision": "26131a50dc7010cef0dfba3bdaa440ddfeb1645c",
+    "tree": "f22c6df7054ef780342a645b98e9591334be1ea1"
   },
   "binary_build_source": {
     "repository": "wi-tcom/-SAKU-builder",
-    "exact_revision": "cc471f95841bd6dee2da0581bf9725ecb2c0e6d4",
-    "tree": "63a469435d3ec7cf862450c1541210117811d651"
+    "exact_revision": "0affc6ca5aa0d47ea3f6573b669fb31accace421",
+    "tree": "f2e2b2c65ce72d4efe9481172cfcc60e52b41b27"
   },
   "build_envelope": {
     "source_repository": "wi-tcom/-SAKU-builder",
-    "source_revision": "0bb046ed41da25595b1f311f5b346bf6721ef370",
-    "path": "docs/releases/0.1.0-beta.13/BUILD_ENVELOPE.json",
-    "sha256": "05222f6daf3f74a5677d1223756c3102a5c030f7b22947c5f8921fe908c568d9"
+    "source_revision": "26131a50dc7010cef0dfba3bdaa440ddfeb1645c",
+    "path": "docs/releases/0.1.0-beta.14/BUILD_ENVELOPE.json",
+    "sha256": "25f0e61229ae15e502809fe75ee10656ae5fe429e6267bf33887063412a4836f"
   },
   "assets": [
     {
-      "filename": "SAKU Builder_0.1.0-beta.13_x64-setup.exe",
-      "bytes": 2455112,
-      "sha256": "0d4262ca7fa7cb942c304f72637ed1db206728db0016b20c50bf97faf92045a7",
+      "filename": "SAKU Builder_0.1.0-beta.14_x64-setup.exe",
+      "bytes": 2485568,
+      "sha256": "e509745186e0ae00c03fdac4fa4ac8253c069054e37c561a2bf6186cd0dc26c8",
       "authenticode": "Valid",
       "release_asset": true,
       "signer": "CN=wi-t.com Inc., O=wi-t.com Inc., L=Yokohama, S=Kanagawa-ken, C=JP"
@@ -30,20 +30,20 @@
   ],
   "embedded_application": {
     "filename": "saku-builder-desktop.exe",
-    "bytes": 4526880,
-    "sha256": "46f11ddc771fc9f32b281991d6546e852ac053178d1e325451e873ea3b7f508e",
+    "bytes": 4555040,
+    "sha256": "160165c94dd2ddeac37ad056f4d8afab43d185b068fbaa86f9cf9ef2b2b9a084",
     "authenticode": "Valid",
     "release_asset": false,
     "location": "INSIDE_INSTALLER",
-    "post_bundle_release_sha256": "95aa46a32d0d13bbbddfb42df88c0b3884c9210eac58f3bfe5e455ff7583b8d6"
+    "post_bundle_release_sha256": "278b5a8f087f009aab92b40f2283add09826f61da6e82083b071fff8714d2a57"
   },
   "superseded_installer": {
-    "bytes": 2363544,
-    "sha256": "1c328008673b01037f71894f290e4f19ba6a24e8a98b3bb25d5754587ea78d98",
-    "label": "v0.1.0-beta.12 (published 2026-10-15, signed)",
+    "bytes": 2455112,
+    "sha256": "0d4262ca7fa7cb942c304f72637ed1db206728db0016b20c50bf97faf92045a7",
+    "label": "v0.1.0-beta.13 (published 2026-10-24, signed)",
     "staged": false,
     "prohibited": false,
-    "reason": "the previous published beta; superseded by v0.1.0-beta.13"
+    "reason": "the previous published beta; superseded by v0.1.0-beta.14"
   },
   "installer_in_git_tree": false,
   "installer_in_source_archive": false,
@@ -55,6 +55,6 @@
     "exact_revision": "0f9a0592287a14ea9dd6aa00ae18da8e8e6d3449",
     "tree": "907a451b07dff9edcce7cf85c01911a1852a3cea"
   },
-  "generated_by": "Claude Code SAKU Builder(4), public tree for v0.1.0-beta.13 (Owner 結果 422, 2026-10-24), with the β.12 tree (KOKOROSAKU 1c54b97) as the model",
-  "release_asset_manifest_id": "sha256:ea45883b5bfdbd5f325dc2b8fa908859aa11fb8fad8a08c31cff9d5ed028ea18"
+  "generated_by": "Claude Code SAKU Builder(4), public tree for v0.1.0-beta.14, with the β.13 tree (KOKOROSAKU 985ccbc) as the model",
+  "release_asset_manifest_id": "sha256:85736fd07119388a35c85030663f99d4bab8f1dbed46ffd169120763f6acc1a6"
 }

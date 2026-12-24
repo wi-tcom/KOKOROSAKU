@@ -256,7 +256,40 @@ export function recommend(itemId, direction = "DOWN", character = null) {
  * The input is never touched. A recommendation carries guidance, not values, so
  * this appends the Owner's own text to the fields the translation named — an
  * edit the Owner can read in full before committing it.
+ *
+ * 結果 1321 C-7 (後の一覧 L33): a list field the Character does not have yet is made a list of the one value (β.13 put a
+ * bare string there and the adopted Schema refused it), and a value the list already holds is not added again (the
+ * Schema's uniqueItems refused that) — the result is ALREADY_PRESENT and nothing changes.
  */
+// The tuning targets the adopted Schema types as lists of strings (uniqueItems, minItems 1). verify_tuning_apply checks
+// this list against the Schema in both directions.
+export const STRING_LIST_TARGETS = Object.freeze([
+  "character_core.values",
+  "character_core.expressive_range.allowed_variation",
+  "character_core.expressive_range.prohibited_drift",
+  "expression_semantics.preferred_questions",
+  "purpose.non_goals",
+  "purpose.target_users",
+  "purpose.work_modes",
+]);
+// β.14 C-4・C-8 B-1 (Owner 結果 1357): a typed text goes into 「必ず守ること」 and 「人に任せる条件」 as a new row. A hard
+// invariant is { id, statement }, put in front of INV-DEC-1〜3 (which stay the last rows). A handoff condition takes the text
+// as its trigger, with one fixed boundary (in the language of the text) and the reason class of the symptom; ② can edit
+// both. A row with the same text is not added again. Ids are INV-TUNE-n／HANDOFF-TUNE-n, the first n not in use.
+export const ROW_TARGETS = Object.freeze(["character_core.hard_invariants", "character_core.human_handoff_conditions"]);
+export const TUNING_HANDOFF_BOUNDARY = Object.freeze({
+  ja: "自分で決めずに、分かっている事と分からない事を添えて、人に任せる",
+  en: "Do not decide alone; hand it to a person with what is known and what is not",
+});
+export const TUNING_HANDOFF_REASON = Object.freeze({ T10: "MATERIAL_UNCERTAINTY", T11: "MATERIAL_UNCERTAINTY", T13: "OTHER", T16: "OTHER", T17: "EXTERNAL_IRREVERSIBLE" });
+const JAPANESE_TEXT = /[\u3040-\u30ff\u3400-\u9fff]/;
+function freeId(rows, prefix) { const used = new Set(rows.map(row => row && row.id)); let n = 1; while (used.has(`${prefix}-${n}`)) n += 1; return `${prefix}-${n}`; }
+function tuningRow(field, itemId, value, rows) {
+  if (field === "character_core.hard_invariants") return { id: freeId(rows, "INV-TUNE"), statement: value };
+  return { id: freeId(rows, "HANDOFF-TUNE"), reason_class: TUNING_HANDOFF_REASON[itemId] || "OTHER", trigger: value, boundary_statement: TUNING_HANDOFF_BOUNDARY[JAPANESE_TEXT.test(value) ? "ja" : "en"], action: "HANDOFF_TO_HUMAN" };
+}
+const rowText = (field, row) => String((field === "character_core.hard_invariants" ? row?.statement : row?.trigger) ?? "").trim();
+
 export function previewApply(character, itemId, entries = []) {
   const translation = translate(itemId);
   if (!translation.ok) return { ok: false, code: translation.code, diff: [] };
@@ -268,8 +301,23 @@ export function previewApply(character, itemId, entries = []) {
     const segments = entry.field.split(".");
     const leaf = segments.pop();
     const parent = segments.reduce((node, key) => (node[key] = node[key] || {}), next);
-    const before = parent[leaf];
-    if (Array.isArray(before)) {
+    if (ROW_TARGETS.includes(entry.field)) {
+      const rows = Array.isArray(parent[leaf]) ? parent[leaf] : [];
+      // 統括② の照らし (2026-12-04): spaces before and after are not part of the text, on either side of the comparison.
+      const value = String(entry.value ?? "").trim();
+      if (rows.some(row => rowText(entry.field, row) === value)) { diff.push({ field: entry.field, before: structuredClone(rows), after: structuredClone(rows), result: "ALREADY_PRESENT" }); continue; }
+      const row = tuningRow(entry.field, itemId, value, rows);
+      const after = [...rows];
+      const decision = entry.field === "character_core.hard_invariants" ? after.findIndex(one => /^INV-DEC-/.test(one?.id || "")) : -1;
+      after.splice(decision < 0 ? after.length : decision, 0, row);
+      parent[leaf] = after;
+      diff.push({ field: entry.field, before: structuredClone(rows), after: structuredClone(after), result: "APPENDED" });
+      continue;
+    }
+    const before = parent[leaf] === undefined && STRING_LIST_TARGETS.includes(entry.field) ? [] : parent[leaf];
+    if (Array.isArray(before) && before.includes(entry.value)) {
+      diff.push({ field: entry.field, before: [...before], after: [...before], result: "ALREADY_PRESENT" });
+    } else if (Array.isArray(before)) {
       const after = [...before, entry.value];
       parent[leaf] = after;
       diff.push({ field: entry.field, before: [...before], after, result: "APPENDED" });

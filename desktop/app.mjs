@@ -6,6 +6,8 @@ import { parseCharacterText, YamlLiteError } from "../tools/unified-v1/yaml-lite
 import { admit, checkManifestBinding, classify, labelFor, UNKNOWN } from "../tools/unified-v1/character-schema.mjs";
 import { formatValidationIssue, loadAdoptedSchema, validateCompleteAdoptedCharacter } from "../tools/v1/adopted-schema-validator.mjs";
 import { FIELDS as SEMANTIC_FIELDS } from "../tools/v1/semantic-registry.mjs";
+import { languageNoticeText } from "../tools/unified-v1/language-notice.mjs";
+import { withStandardInvariants } from "../tools/unified-v1/standard-invariants.mjs";
 import { OPERATION_CLASS_TEXT, assessPackSignatures, assessReturnSignature, compareReturnWithLibrary, packEntryMeta, packVerification, returnEntryMeta, returnRelationText, returnVerification, signatureStateText } from "../tools/unified-v1/character-pack-intake.mjs";
 import { presentationTokens, absentAxes } from "../tools/unified-v1/axis-renderer.mjs";
 import { diagnose as diagnoseLocators, repairLocators } from "../tools/unified-v1/locator-repair.mjs";
@@ -134,6 +136,13 @@ const tr = (template, params = {}) => window.SAKU_DESKTOP_I18N?.format
   : template.replace(/\{(\w+)\}/g, (all, name) => Object.hasOwn(params, name) ? String(params[name]) : all);
 const ask = (key, message, vars) => { const w = confirmWording(key, locale() === "en-US" ? "en" : "ja"); return confirmDialog({ title: w.title, message: message ?? fill(w.body, vars), confirmLabel: w.confirm, cancelLabel: w.cancel }); };
 const showStatus = (code, reason, kind = "info") => setStatus($("host-status"), code, reason, kind);
+// Owner 結果 741 の 4 (PLAN_2026-11-12 v2 D-4): a sentence in a language other than Japanese is told when a Character is
+// read in (①) and when its 03 text is copied (③). It only tells; nothing is stopped. The text is already in the screen's
+// language, so it is shown as a run-time value (not looked up in the dictionary).
+const languageNotice = character => languageNoticeText(character, {
+  locale: locale() === "en-US" ? "en" : "ja",
+  labelOf: (path, l) => SEMANTIC_FIELDS.find(item => item.canonicalPath === path)?.label?.[l] || "",
+});
 const showViewerStatus = (code, reason, kind = "info") => setStatus($("viewer-status"), code, reason, kind);
 
 // Owner 2026-09-24: the installer carries AMU Studio's sample pack (saku-pack-sample
@@ -167,8 +176,25 @@ async function refreshSampleButton() {
   catch { samplesAvailable = false; samplesReason = null; }
   applySampleButton();
 }
+// 結果 1314 (2026-12-02): with no Workspace yet, the button used to stop at the host's WORKSPACE_REQUIRED and leave
+// 「取り込まなかった」 in the history, so a new user stopped at the first step. Now it says why, opens the same
+// folder dialog as 「選択または作成」, and once a Workspace is chosen it goes on to load the samples. A cancel loads
+// nothing and adds no history row. The host keeps its own check; if it still answers NOT_CONFIGURED, the same
+// choice is offered once more instead of the refusal.
+async function chooseWorkspaceForSamples() {
+  showStatus("WORKSPACE_FOR_SAMPLES", "サンプルを入れるWorkspaceを選ぶか、新しく作ってください。選ぶと、続けてサンプルを読み込みます。", "warning");
+  return chooseWorkspace();
+}
 async function importSamples() {
-  try { handOffImport(await invoke("import_bundled_sample_pack")); }
+  try {
+    if (!workspaceReady && !(await chooseWorkspaceForSamples())) return;
+    let result = await invoke("import_bundled_sample_pack");
+    if (result?.status === "NOT_CONFIGURED") {
+      if (!(await chooseWorkspaceForSamples())) return;
+      result = await invoke("import_bundled_sample_pack");
+    }
+    handOffImport(result);
+  }
   catch (error) { showStatus("SAMPLE_PACK_UNAVAILABLE", sampleWording(String(error)), "error"); }
 }
 
@@ -271,18 +297,20 @@ async function applyStartupRoute() {
 
 // Pick the folder, ask about an unsaved draft, then switch: the list, the
 // import history and the selected Character become the new workspace's.
+// True only when a Workspace was switched to (the sample button goes on to load then, 結果 1314).
 async function chooseWorkspace() {
   const result = await WorkspaceState.switchWorkspace({ confirm: () => ask("discardDraftAndSwitch", workspaceWording("discardDraft")) });
   if (result.status === "SWITCHED") {
     renderState(result.runtime);
     renderImportHistory(); renderLibrary(); renderActiveSaku();
     showWorkspaceBinding({ status: result.adopted });
-    return;
+    return true;
   }
-  if (result.status === "KEPT_DRAFT") return;   // the Owner chose to stay with the draft
-  if (showWorkspaceBinding(result)) return;
+  if (result.status === "KEPT_DRAFT") return false;   // the Owner chose to stay with the draft
+  if (showWorkspaceBinding(result)) return false;
   const message = String(result.reason || result.status);
   showStatus(result.status === "CANCELLED" ? "WORKSPACE_SELECTION_CANCELLED" : "WORKSPACE_SELECTION_FAILED", message, result.status === "CANCELLED" ? "warning" : "error"); showRecovery("workspace", message);
+  return false;
 }
 
 // The state codes a person reads in the detail rows (2026-10-14 keying F2: IMPORTED, CHARACTER_PACK_IMPORTED were shown raw).
@@ -945,7 +973,9 @@ async function addToLibrary(characters, source, verification, entryMeta = null) 
   if (failure) { showViewerStatus("LIBRARY_SAVE_FAILED", tr("一覧に保存できませんでした: {failure}", { failure }), "error"); return { added, replaced, saved: false, refused }; }
   if (refused.length) { reportRefusals(refused, added); return { added, replaced, saved: true, refused }; }
   const detail = replaced ? tr("{added}件を追加、{replaced}件を置き換えました。", { added, replaced }) : tr("{added}件を一覧に追加しました。", { added });
-  showViewerStatus("CHARACTERS_ADDED", detail, "success");
+  const notices = characters.map(character => { const text = languageNotice(character); return text ? `${String(character?.identity?.display_name || "").trim()}：${text}` : ""; }).filter(Boolean);
+  if (notices.length) showViewerStatus("CHARACTERS_ADDED", [detail, "\n", { data: notices.join("\n") }], "warning");
+  else showViewerStatus("CHARACTERS_ADDED", detail, "success");
   // G5/G7: only the Owner's own rows go to characters/ (a pack is in imports/, a return is a candidate).
   if (Library.mirrorsToWorkspace(source)) mirrorToWorkspace(characters);
   return { added, replaced, saved: true, refused };
@@ -2107,6 +2137,9 @@ $("platform-copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(text);
     say("コピーしました。AIの入力欄に貼り付けてください。");
+    const notice = languageNotice(activeCharacterForPlatform());
+    const slot = $("platform-copy-state");
+    if (notice && slot) { const extra = document.createElement("span"); extra.className = "language-notice"; extra.dataset.runtimeValue = ""; extra.textContent = notice; slot.append(document.createElement("br"), extra); }
   } catch {
     // Report what actually happened. The box is selected so the Owner can copy
     // it by hand rather than being told it worked when it did not.
@@ -2300,8 +2333,13 @@ $("viewer-clear-list").addEventListener("click", async () => {
 });
 
 $("viewer-new-character").addEventListener("click", () => {
-  const created = Library.createDraft("NEW");
-  if (!created.saved) { showViewerStatus("LIBRARY_SAVE_FAILED", `一覧に保存できませんでした: ${created.reason}`, "error"); return; }
+  const draft = Library.createDraft("NEW");
+  if (!draft.saved) { showViewerStatus("LIBRARY_SAVE_FAILED", `一覧に保存できませんでした: ${draft.reason}`, "error"); return; }
+  // Owner 結果 741 の 4 (PLAN_2026-11-12 v2 D-1): a new Character starts with the two standard rows of 「必ず守ること」, in
+  // Japanese, in front of INV-DEC-1〜3. The frozen kit's blank Character is not changed (standard-invariants.mjs).
+  const updated = Library.update(draft.entry.entry_id, withStandardInvariants(draft.entry.character, "ja"));
+  if (updated && updated.saved === false) { showViewerStatus("LIBRARY_SAVE_FAILED", `一覧に保存できませんでした: ${updated.reason}`, "error"); return; }
+  const created = { entry: Library.get(draft.entry.entry_id) || draft.entry };
   ActiveSaku.setActive(created.entry.character, { source: "new", entry_id: created.entry.entry_id });
   storeBoundCharacter("saku.desktop.pendingCharacter", created.entry.character);
   mirrorToWorkspace([created.entry.character]);

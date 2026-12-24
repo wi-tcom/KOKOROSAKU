@@ -302,8 +302,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -400,8 +400,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -504,8 +504,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -602,8 +602,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -700,8 +700,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -822,8 +822,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -938,8 +938,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -1064,8 +1064,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -1585,8 +1585,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -1701,8 +1701,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -1857,8 +1857,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -2011,8 +2011,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -2167,8 +2167,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -2330,8 +2330,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -2448,8 +2448,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -2602,8 +2602,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -2704,8 +2704,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -2858,8 +2858,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -3012,8 +3012,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -3166,8 +3166,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -3320,8 +3320,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -3470,8 +3470,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -3640,8 +3640,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -3855,8 +3855,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -4088,8 +4088,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -4327,8 +4327,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -4558,8 +4558,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -4788,8 +4788,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -5019,8 +5019,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -5246,8 +5246,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -5476,8 +5476,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -5662,8 +5662,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -5876,8 +5876,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -6062,8 +6062,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -6276,8 +6276,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -6473,8 +6473,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -6669,8 +6669,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -6889,8 +6889,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -7005,8 +7005,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -7123,8 +7123,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -7241,8 +7241,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -7353,8 +7353,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -7465,8 +7465,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -7577,8 +7577,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -7689,8 +7689,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -7801,8 +7801,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -7913,8 +7913,8 @@
           "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
         },
         "usedAt": {
-          "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-          "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+          "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+          "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
         },
         "persistence": {
           "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -8364,8 +8364,8 @@
         "en": "Check the displayed save path or browser downloads."
       },
       "nextAction": {
-        "ja": "Previewから再度ダウンロードし、保存場所を明示的に選ぶ。",
-        "en": "Download again from Preview and explicitly choose a location."
+        "ja": "出力タブから再度ダウンロードし、保存場所を明示的に選ぶ。",
+        "en": "Download again from the output tabs and explicitly choose a location."
       },
       "destination": {
         "ja": "Download / Save Asを確認する",
@@ -8425,8 +8425,8 @@
         "en": "AI does not behave like the Character"
       },
       "symptom": {
-        "ja": "語り口や判断がPreviewと違う。",
-        "en": "Voice or decisions differ from Preview."
+        "ja": "語り口や判断が出力タブ（character.yaml・Character.json）の内容と違う。",
+        "en": "Voice or decisions differ from the output tabs (character.yaml, Character.json)."
       },
       "firstCheck": {
         "ja": "選択したCharacterと貼り付けた内容。",
@@ -8710,8 +8710,8 @@
         "en": "Character name “Planning Partner”, ID “planning-partner”. Another example is “Evidence Check Guide”, ID “evidence-check-guide”."
       },
       "review": {
-        "ja": "Previewで名前とIDが意図どおりか、似たCharacterと区別できるか確認します。",
-        "en": "In Preview, confirm the name and ID are intentional and distinguishable from similar Characters."
+        "ja": "出力タブ（character.yaml・Character.json）で名前とIDが意図どおりか、似たCharacterと区別できるか確認します。",
+        "en": "In the output tabs (character.yaml, Character.json), confirm the name and ID are intentional and distinguishable from similar Characters."
       },
       "next": {
         "ja": "次に『目的と役割』へ進みます。",
@@ -8816,16 +8816,16 @@
         "en": "Includes short text, long text, repeating inputs, and single-select fields."
       },
       "how": {
-        "ja": "まず価値観と声・語り口を決め、その後で15軸を選びます。軸は採点ではなく表現意図です。色、余白、風化表現は外部AIで同じ表示になる保証ではありません。",
-        "en": "Set values and voice first, then select the fifteen axes. Axes express intent, not a score. Color, spacing, and weathering may not reproduce identically on an external AI platform."
+        "ja": "まず価値観と声・語り口を決め、その後で15軸を選びます。軸は採点ではなく表現意図です。色、余白、風化表現は外部AIで同じ表示になる保証ではありません。「不確実性の表し方」の欄の横の「定型の文から選ぶ」で、定型の文「確かめた事と、まだ確かめていない事を分けて話します。分からない事は『分かりません』と言います。」を入れられます。欄に字がある時は、入れ替えてよいかを先に聞きます。「やめる」を押すと、今の字が残ります。",
+        "en": "Set values and voice first, then select the fifteen axes. Axes express intent, not a score. Color, spacing, and weathering may not reproduce identically on an external AI platform. Press “Choose from standard text” beside the “Uncertainty expression” field to put in the standard text “When I speak, I keep what I have checked separate from what I have not checked yet. When I do not know something, I say, ‘I don't know.’” If the field already has text, you are asked first whether to replace it. Press “Cancel” to keep the current text."
       },
       "examples": {
         "ja": "価値観『確認済みと未確認を分ける』『利用者を急がせない』。声『短く穏やかに話し、結論の前に根拠を示す』。軸例『構造で筋を通す』『包み込む温かさ』『言い換えて返す』。",
         "en": "Values: separate confirmed and unconfirmed points; do not rush the user. Voice: brief and calm, with evidence before conclusions. Axis examples: Structural logic, Warm and embracing, Mirroring."
       },
       "review": {
-        "ja": "Previewを読み、名前を隠しても同じCharacterだと感じられるか確かめます。実際のAI応答は、③実行（プロンプト）の文を新しい会話に貼って確かめます。",
-        "en": "Read the Preview and check whether it still feels like the same Character with the name hidden. Check the actual AI responses by pasting the text from ③ Run (prompt) into a new conversation."
+        "ja": "出力タブ（character.yaml・Character.json）を読み、名前を隠しても同じCharacterだと感じられるか確かめます。実際のAI応答は、③実行（プロンプト）の文を新しい会話に貼って確かめます。",
+        "en": "Read the output tabs (character.yaml, Character.json) and check whether it still feels like the same Character with the name hidden. Check the actual AI responses by pasting the text from ③ Run (prompt) into a new conversation."
       },
       "next": {
         "ja": "次に『守ることと人に任せる条件』へ進みます。",
@@ -8854,8 +8854,8 @@
         "en": "Uses structured repeating inputs for rules, handoff conditions, and references."
       },
       "how": {
-        "ja": "一つの入力欄には一つの条件だけを書き、『いつ起きるか』と『誰が何を決めるか』を分けます。担当者名、資格、権限、承認状態はCharacterに書きません。",
-        "en": "Put one condition in each entry and separate when it triggers from who decides what. Do not encode real staff, qualifications, authority, or sign-off status in the Character."
+        "ja": "一つの入力欄には一つの条件だけを書き、『いつ起きるか』と『誰が何を決めるか』を分けます。担当者名、資格、権限、承認状態はCharacterに書きません。「人に任せる条件」の欄の下の「定型の文から足す」で、言い切らずに人へ任せる 1 行を足せます。足す前に、窓で足す行と、その言語を確かめられます。②の上の「言い切らない 1 行を足す」は、窓を出さずに同じ 1 行を足して、その行へ移ります。どちらも、同じ行が既にある時は足さずに、その行へ移ります。",
+        "en": "Put one condition in each entry and separate when it triggers from who decides what. Do not encode real staff, qualifications, authority, or sign-off status in the Character. Press “Add from standard text” under the “Conditions for handing off to a person” field to add a row that hands the decision to a person instead of answering flatly. Before you add it, you can check the row and its language in a window. “Add a row to avoid flat answers” at the top of ② adds the same row without opening a window, and moves to it. If the same row is already there, either button moves to that row without adding it."
       },
       "examples": {
         "ja": "不変条件『確認できない情報を事実として断定しない』。Handoff『契約条件の最終判断が必要になったら、選択肢を整理して人へ渡す』。問い『どの選択肢を採用しますか？』。材料『確認済みの根拠』『未確認事項』『選択肢』。",
@@ -8866,8 +8866,8 @@
         "en": "Test an excluded request, a safety-related request, and an irreversible decision, and confirm where the Character stops."
       },
       "next": {
-        "ja": "Previewを確認し、『この内容で保存する』へ進みます。",
-        "en": "Review Preview, then choose “Save this Character”."
+        "ja": "出力タブ（character.yaml・Character.json）を確認し、『この内容で保存する』へ進みます。",
+        "en": "Review the output tabs (character.yaml, Character.json), then choose “Save this Character”."
       }
     }
   ],
@@ -9738,10 +9738,13 @@
         }
       },
       {
-        "term": "Preview",
+        "term": {
+          "ja": "出力タブ",
+          "en": "Output tabs"
+        },
         "description": {
-          "ja": "入力内容から作られる結果を、保存や出力の前に読む領域。",
-          "en": "The area for reading generated results before saving or output."
+          "ja": "編集画面の右（窓が狭いと下）にあるタブ（character.yaml・Character.json・試験記録・Help）。入力内容から作られる結果を、保存や出力の前に読む。始めは character.yaml が開く。",
+          "en": "The tabs on the right of the edit screen (below it when the window is narrow): character.yaml, Character.json, Test record and Help. Here you read the results generated from your input before saving or output. character.yaml opens first."
         }
       },
       {
@@ -9975,8 +9978,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10049,8 +10052,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10129,8 +10132,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10203,8 +10206,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10277,8 +10280,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10357,8 +10360,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10435,8 +10438,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10523,8 +10526,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10603,8 +10606,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10681,8 +10684,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10761,8 +10764,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10839,8 +10842,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10919,8 +10922,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -10999,8 +11002,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11079,8 +11082,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11157,8 +11160,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11235,8 +11238,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11313,8 +11316,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11391,8 +11394,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11469,8 +11472,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11547,8 +11550,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11621,8 +11624,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11708,8 +11711,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11795,8 +11798,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11882,8 +11885,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -11969,8 +11972,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12056,8 +12059,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12143,8 +12146,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12230,8 +12233,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12317,8 +12320,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12403,8 +12406,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12490,8 +12493,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12576,8 +12579,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12663,8 +12666,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12749,8 +12752,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12835,8 +12838,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -12922,8 +12925,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13002,8 +13005,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13080,8 +13083,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13160,8 +13163,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13240,8 +13243,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13314,8 +13317,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13388,8 +13391,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13462,8 +13465,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13536,8 +13539,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13610,8 +13613,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13684,8 +13687,8 @@
             "en": "Review this together with fields in the same chapter and the listed tuning symptoms."
           },
           "usedAt": {
-            "ja": "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-            "en": "Used by Builder input, validation, preview, and Character JSON/YAML generation."
+            "ja": "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+            "en": "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation."
           },
           "persistence": {
             "ja": "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",
@@ -13977,7 +13980,7 @@
       "unified_v1_64_catalog": "UNDEFINED_NOT_ADOPTED_NOT_MIGRATED"
     }
   },
-  "applies_to_app_version": "0.1.0-beta.13",
+  "applies_to_app_version": "0.1.0-beta.14",
   "extension_profile": "saku.field-guide-extension@1",
   "effect_sources": {
     "PARAMETER_BEHAVIOR_MAP": {

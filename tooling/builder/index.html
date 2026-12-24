@@ -884,6 +884,9 @@ function replaceCharacterData(next){
   data=next;
   resetBoundarySelections();
   syncDom();renderTest();render();
+  /* β.14 keying round 2 K-21 (2026-12-24): the line under each choice field follows the new form; it was written only when
+     the field changed, so after 新規作成 it still gave the meaning of the previous Character's value. */
+  document.querySelectorAll("[data-option-meaning]").forEach(slot=>updateOptionMeaning(slot.dataset.optionMeaning));
   return true;
 }
 
@@ -1321,6 +1324,8 @@ document.getElementById("resetAll").addEventListener("click",async()=>{
   const clearQuestion=uiString("入力中の内容を消して、空の新しいキャラクターから始めますか？ 保存したキャラクターは一覧に残ります。");
   if(!(window.sakuConfirmFor?await window.sakuConfirmFor("newCharacter"):confirm(clearQuestion)))return;
   if(!replaceCharacterData(blank()))return;
+  /* K-21 (round 2): the notice that named the Character opened before, and what a tuning changed, go with it (builder-golden-ui). */
+  window.dispatchEvent(new CustomEvent("saku-new-character-started"));
   curTab="yaml";currentHelpChapter=0;currentSyncChapter=null;clearApprovalSnapshot();
   document.getElementById("exportApproval").checked=false;
   setAllChapters(false);buildTabs();renderPreview();
@@ -1361,14 +1366,23 @@ let workingPublishArmed=false;
 let openedWorkingShape=null;
 /* 書き出しを始める時点（復元が済んだ直後）のフォームを「開いた時点」とする。最初の
    書き出しは最初の編集で起きるので、そこで取ると編集後の形を記録してしまう。 */
-function armWorkingCharacterPublish(){ workingPublishArmed=true; openedWorkingShape=JSON.parse(JSON.stringify(workingCharacterShape(data))); }
+/* 下書きから開き直した時は、今のフォームではなく、元のキャラクターを開いた時の形を「開いた時点」とする（結果 1846：
+   直した字が残っていても「未保存」にならなかった）。古い版が書いた下書きは、その形と一緒に書き直す。 */
+let resumedDraft=null;
+function armWorkingCharacterPublish(){
+  workingPublishArmed=true;
+  const resumed=resumedDraft;
+  resumedDraft=null;
+  openedWorkingShape=resumed?resumed.opened:JSON.parse(JSON.stringify(workingCharacterShape(data)));
+  if(resumed&&resumed.rewrite){activeSakuApi()?.dropDraft?.();publishWorkingCharacter();}
+}
 if(typeof window!=="undefined") window.armWorkingCharacterPublish=armWorkingCharacterPublish;
 /* 開いた時点のフォームから何も変えていないか。フォームどうしで比べる。新規作成の空のフォームや、開いただけの見本を
    「未保存」と言わないため（2026-10-15 打鍵 2 回目 N2・N4：キャラクターの形へ直して元と比べると、往復の差で食い違った）。 */
+function canonShape(v){ return v===null||typeof v!=="object"?JSON.stringify(v):Array.isArray(v)?"["+v.map(canonShape).join(",")+"]":"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canonShape(v[k])).join(",")+"}"; }
 function formAsOpened(){
   if(!openedWorkingShape) return false;
-  const canon=v=>v===null||typeof v!=="object"?JSON.stringify(v):Array.isArray(v)?"["+v.map(canon).join(",")+"]":"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canon(v[k])).join(",")+"}";
-  return canon(workingCharacterShape(data))===canon(openedWorkingShape);
+  return canonShape(workingCharacterShape(data))===canonShape(openedWorkingShape);
 }
 if(typeof window!=="undefined") window.SAKU_FORM_AS_OPENED=formAsOpened;
 
@@ -1379,16 +1393,11 @@ function publishWorkingCharacter(){
   if(!workingPublishArmed) return false;
   const api=activeSakuApi();
   if(!api||!api.getActive()) return false;
-  return api.updateDraft(workingCharacterShape(data),{openedShape:openedWorkingShape});
+  return api.updateDraft(workingCharacterShape(data),{openedShape:openedWorkingShape||undefined});
 }
 
-/* モジュール側から呼ばれ、前回の続きを復元する。 */
-function adoptWorkingCharacter(character){
-  if(!character) return false;
-  /* 取り込んだ Unified V1 Character は、旧V1の形として読めない。
-     空のフォームを出すのではなく、宣言済みの対応表で欄を埋める。 */
-  const api=(typeof window!=="undefined")?window.SAKU_UNIFIED:null;
-  if(api&&api.isUnifiedV1&&api.isUnifiedV1(character)){
+/* Unified V1 Character を開いた時のフォーム。元（_unified_source）を持つ。 */
+function formOfUnified(character,api){
     const next=blank();
     deepAdopt(next,api.fromUnifiedCharacter(character));
     /* blank() has new-Character authoring defaults.  When an existing Unified
@@ -1402,9 +1411,34 @@ function adoptWorkingCharacter(character){
         setPath(next,entry.form,entry.kind==="list"?[]:"");
     });
     next._unified_source=JSON.parse(JSON.stringify(character));
-    return replaceCharacterData(next);
+    return next;
+}
+
+/* 元をたどれない下書きから開いたフォーム。このフォームのままでは保存しない（結果 1846）。 */
+let formWithoutSource=null;
+if(typeof window!=="undefined") window.SAKU_DRAFT_SOURCE_LOST=()=>formWithoutSource!==null&&formWithoutSource===data;
+
+/* モジュール側から呼ばれ、前回の続きを復元する。 */
+function adoptWorkingCharacter(character){
+  if(!character) return false;
+  /* 取り込んだ Unified V1 Character は、旧V1の形として読めない。
+     空のフォームを出すのではなく、宣言済みの対応表で欄を埋める。 */
+  const api=(typeof window!=="undefined")?window.SAKU_UNIFIED:null;
+  if(api&&api.isUnifiedV1&&api.isUnifiedV1(character)) return replaceCharacterData(formOfUnified(character,api));
+  /* 作業ドラフトと、②の「読み込み」で選んだ物は、このフォームの形。元のキャラクターをたどり、その上にドラフトを重ねる。元を戻さずに開くと、保存で
+     版が上がらず、画面に出ない中身（extensions など）が消える（結果 1846）。 */
+  const session=activeSakuApi();
+  const draft=session&&session.draftOpened?session.draftOpened():null;
+  const trace=session&&api&&api.traceDraftSource
+    ?api.traceDraftSource(character,{opened:draft&&draft.opened,active:session.getActive(),desktop:Boolean(window.__TAURI__?.core?.invoke)})
+    :{source:null,lost:false};
+  const next=trace.source?formOfUnified(trace.source,api):blank();
+  if(draft){
+    const opened=trace.source?JSON.parse(JSON.stringify(workingCharacterShape(next))):draft.opened;
+    resumedDraft={opened,rewrite:Boolean(trace.source)&&canonShape(opened)!==canonShape(draft.opened)};
   }
-  const next=blank();
+  if(trace.lost) formWithoutSource=next;
+  if(trace.source) character=api.draftOverSource(character,trace.source,draft&&draft.opened);
   deepAdopt(next,character);
   if(character.meta) deepAdopt(next.meta,character.meta);
   if(Array.isArray((character.saku||{}).human_procurement))
@@ -2762,6 +2796,8 @@ import * as UnifiedAuthoring from "./lib/unified-authoring.mjs";
 import { loadAdoptedSchema, validateCompleteAdoptedCharacter, formatValidationIssue } from "./lib/adopted-schema-validator.mjs";
 import * as SelfMadeZip from "./lib/self-made-character-zip.mjs";
 import { FIELDS as SEMANTIC_FIELDS } from "./lib/semantic-registry.mjs";
+/* Owner 結果 741 の 4 (PLAN_2026-11-12 v2 D-4): a sentence in another language is told at save; nothing is stopped. */
+import { languageNoticeText } from "./lib/language-notice.mjs";
 import { saveWarningLines, placeOf, firstMissingField, progressFromIssues } from "./lib/required-progress.mjs";
 window.SAKU_UNIFIED = UnifiedAuthoring;
 /* Q12: a required field the bar or the save names opens here, at its place in ②. */
@@ -2845,6 +2881,13 @@ window.SAKU_EXPORT_ORIGIN_CHECK = async (operation = "download") => {
       try {
       const form = typeof window.__saku_data === "function" ? window.__saku_data() : null;
       if (!form) return;
+       // 結果 1846: a draft whose Character cannot be traced is not saved — what ② does not show would be dropped without a word.
+       if (window.SAKU_DRAFT_SOURCE_LOST?.()) {
+         sakuNotify(english()
+           ? "Not saved: the Character this draft was made from cannot be found, and saving would drop content this screen does not show. Copy the text you need, then open the Character again with “Edit” on ① Choose a Character."
+           : "保存を止めました：この下書きの、元のキャラクターをたどれません。このまま保存すると、この画面に出ない中身が消えます。要る文を控えてから、①キャラクター選択の「編集」で開き直してください。");
+         return { saved: false, code: "DRAFT_SOURCE_LOST" };
+       }
        const source = form._unified_source || null;
        const currentDraft = UnifiedAuthoring.toUnifiedCharacter(form, source, { bumpRevision: false });
        const trainerSavePreflight = window.SAKU_TRAINER_SAVE_PREFLIGHT?.(currentDraft) || { active: false, ok: true };
@@ -2856,9 +2899,13 @@ window.SAKU_EXPORT_ORIGIN_CHECK = async (operation = "download") => {
          return;
        }
        const trainerRevisionPrepared = trainerSavePreflight.active && trainerSavePreflight.ok;
+      // β.14 (2026-12-23): the next revision is above every one ① holds for this id, deleted rows too (their files stay).
+      const takenRevisions = CharacterLibrary.list({ includeDeleted: true })
+        .filter(row => row?.character?.identity?.character_id === currentDraft?.identity?.character_id)
+        .map(row => row.character.identity.character_revision);
       const character = trainerRevisionPrepared
         ? currentDraft
-        : UnifiedAuthoring.toUnifiedCharacter(form, source, { bumpRevision: Boolean(source) });
+        : UnifiedAuthoring.toUnifiedCharacter(form, source, { bumpRevision: Boolean(source), takenRevisions });
       let verdict;
       try { verdict = await window.SAKU_ADOPTED_VALIDATE(character); }
       catch (error) {
@@ -2992,9 +3039,23 @@ window.SAKU_EXPORT_ORIGIN_CHECK = async (operation = "download") => {
            ? `\nThe Character was saved, but the Trainer Session link and targeted-retest plan were not recorded (${trainerLinkRecorded.code || "UNKNOWN"}). Return to Trainer and verify the Session before retesting.`
            : `\nCharacterは保存しましたが、Trainer Sessionとの関連付けと対象再test計画を記録できませんでした（${trainerLinkRecorded.code || "UNKNOWN"}）。再test前にTrainerへ戻り、Sessionを確認してください。`;
       }
-      if (trainerLinkFailed) sakuNotify(savedMessage);
+      // Owner 結果 741 の 4 (PLAN_2026-11-12 v2 §2-3・D-4): the rows moved in front of INV-DEC-1〜3, and a sentence in
+      // another language, are told after the save. Neither stops it.
+      const invariantIds = c => (c?.character_core?.hard_invariants || []).map(item => item?.id).filter(id => !["INV-EXT-1", "INV-LANG-1"].includes(id));
+      const keptIds = invariantIds(character);
+      const reordered = source && invariantIds(source).filter(id => keptIds.includes(id)).join("\n") !== keptIds.filter(id => invariantIds(source).includes(id)).join("\n");
+      if (reordered) savedMessage += savedEnglish
+        ? "\nRows that came after INV-DEC-1 to INV-DEC-3 were moved in front of them. Their text has not changed."
+        : "\nINV-DEC-1〜3 の後ろにあった行を、その前に並べ直しました。行の中身は変えていません。";
+      const languageNotice = languageNoticeText(character, { locale: savedEnglish ? "en" : "ja", labelOf: (path, l) => SEMANTIC_FIELDS.find(item => item.canonicalPath === path)?.label?.[l] || "" });
+      if (languageNotice) savedMessage += "\n" + languageNotice;
+      if (trainerLinkFailed || languageNotice) sakuNotify(savedMessage);
       else if (typeof window.toast === "function") window.toast(savedMessage);
       else sakuNotify(savedMessage);
+      // β.14 C-6 (L29): once saved, the tuning has become the saved Character; this ② is an ordinary edit from here on.
+      window.SAKU_OPENED_FROM_TUNING = false;
+      // β.14 C-5: the marks of what the tuning changed are lowered once saved (builder-golden-ui).
+      window.dispatchEvent(new CustomEvent("saku-character-saved", { detail: { revision: savedRevision } }));
       return { saved: true, character };
       } finally {
         trainerAwareSaveInProgress = false;
@@ -3057,9 +3118,11 @@ window.SAKU_EXPORT_ORIGIN_CHECK = async (operation = "download") => {
       // Without saving, what travels is the last saved Character (none for a new one).
       if (choice === "discard") {
         dropUnsavedDraft();
-        // L12 NG-1 (統括 案 (b)): a ② opened from AI動作の調整 keeps nothing of the tuning once left without saving — not the
-        // working draft that would bring it back on the next visit to ②. An ordinary edit's draft is left as it is.
-        if (window.SAKU_OPENED_FROM_TUNING) { window.SAKU_ACTIVE?.dropDraft?.(); try { localStorage.removeItem("saku.desktop.pendingTuning"); } catch { /* blocked */ } }
+        // β.14 C-6 (L27, after L12 NG-1 統括 案 (b)): what the person chose not to save is not kept — not the working draft
+        // that would bring the changed text back into the fields on the next visit to ②, for an ordinary edit as for a ②
+        // opened from AI動作の調整. The Active SAKU (the last saved Character) stays.
+        window.SAKU_ACTIVE?.dropDraft?.();
+        if (window.SAKU_OPENED_FROM_TUNING) { try { localStorage.removeItem("saku.desktop.pendingTuning"); } catch { /* blocked */ } }
         return { leave: true, character: window.__saku_data()?._unified_source || null };
       }
       const outcome = await performSave();

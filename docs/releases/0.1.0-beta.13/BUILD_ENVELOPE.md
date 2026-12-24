@@ -46,7 +46,9 @@ What was checked and what was not:
   - the installer;
   - inside it, `saku-builder-desktop.exe`, `nsDialogs.dll`, `nsis_tauri_utils.dll`, `NSISdl.dll`, `StartMenu.dll` and `System.dll`.
 - The installer was checked again with `Get-AuthenticodeSignature`: Valid, wi-t.com Inc., with a timestamp.
-- After installing: to be checked in the Owner's keying of this build (`uninstall.exe`, and the installed `saku-builder-desktop.exe`).
+- After installing over β.12 in the Owner's keying of this build (result 431, NG 0), checked `Valid` (signer wi-t.com Inc., with a timestamp) with `Get-AuthenticodeSignature` on 2026-10-24:
+  - `uninstall.exe` (198,312 bytes, SHA-256 `cbcee939fdf1beff…`);
+  - the installed `saku-builder-desktop.exe`, the same bytes as the installer-embedded one (`46f11ddc…`).
 - Not signed: `LangDLL.dll`, an NSIS plugin Tauri does not sign.
 - Not signed: the post-bundle executable, which Tauri rewrites after bundling (4,511,232 bytes against 4,526,880; the same 15,648-byte difference as β.12). The installer-embedded one is the identity.
 - A signature shows who made the file and that it has not changed since signing. It does not show that the contents are correct or safe.

@@ -1,9 +1,9 @@
-# Third-Party Notices — SAKU Builder 0.1.0-beta.3 Public Preview
+# Third-Party Notices — SAKU Builder 0.1.0-beta.14
 
-> **Correction note (2026-10-24).** The heading above and the installer SHA-256 in the next paragraph identify SAKU Builder 0.1.0-beta.3. Except for this correction note, the inventory below is unchanged from the version prepared for beta.3. That uncorrected version was included in KOKOROSAKU releases v0.1.0-beta.8 through v0.1.0-beta.13. It was not updated to identify the v0.1.0-beta.13 installer, whose SHA-256 is `0d4262ca7fa7cb942c304f72637ed1db206728db0016b20c50bf97faf92045a7`. A comparison of `src-tauri/Cargo.lock` found no package names added or removed between beta.3 and beta.13; this does not mean that all package versions or other entries below remained unchanged. The Rust standard library (1.97.1), Tauri CLI (2.11.4), and NSIS (3.11) versions listed below match those used to build beta.13. The build-time-only Node.js and npm versions listed below (24.19.0 and 11.17.0) differ from those used to build beta.13 (24.22.1 and 11.19.1).
+> **Note on earlier releases.** KOKOROSAKU releases v0.1.0-beta.8 through v0.1.0-beta.13 included the version of this file prepared for SAKU Builder 0.1.0-beta.3, and that version was not updated to identify each release's installer. This version of the file was checked again for SAKU Builder 0.1.0-beta.14: the Cargo package set was compared with `src-tauri/Cargo.lock` at the source commit named in the Cargo section; the classifications and declared licenses below were reviewed using the locked, offline Cargo metadata for that target; and the tool-version entries below were updated.
 
-This inventory is bound to the public Windows installer whose SHA-256 is
-`4b277ead963551ae7f27b60168d72b0a7dfdd2434af39cb256f26917a2eaac63`.
+This inventory is bound to the public Windows installer of SAKU Builder 0.1.0-beta.14.
+Its SHA-256 is listed in the `SHA256SUMS` asset of the KOKOROSAKU v0.1.0-beta.14 release.
 It corrects the earlier statement that the desktop artifact had no third-party runtime dependencies.
 
 ## Distribution classifications
@@ -28,8 +28,8 @@ A license declaration is not an Authority or warranty. Project links are provide
 | Microsoft Edge WebView2 Runtime | installed runtime | Microsoft Software License Terms | https://developer.microsoft.com/microsoft-edge/webview2/ | EXTERNAL_RUNTIME | NO — not bundled |
 | Microsoft Windows system runtime and APIs | system version | Microsoft Windows terms | https://www.microsoft.com/licensing/terms | SYSTEM_RUNTIME | NO — not bundled |
 | @tauri-apps/cli | 2.11.4 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri | BUILD_TIME_ONLY | NO — not distributed |
-| Node.js | 24.19.0 | MIT | https://github.com/nodejs/node | BUILD_TIME_ONLY | NO — not distributed |
-| npm CLI | 11.17.0 | Artistic-2.0 | https://github.com/npm/cli | BUILD_TIME_ONLY | NO — not distributed |
+| Node.js | 24.24.0 | MIT | https://github.com/nodejs/node | BUILD_TIME_ONLY | NO — not distributed |
+| npm CLI | 11.21.3 | Artistic-2.0 | https://github.com/npm/cli | BUILD_TIME_ONLY | NO — not distributed |
 | rustc and Cargo | 1.97.1 | Apache-2.0 OR MIT | https://github.com/rust-lang/rust | BUILD_TIME_ONLY | NO — not distributed |
 | Microsoft Visual C++ Build Tools / MSVC | Visual Studio 18.7.1; MSVC 14.51.36231 | Microsoft terms | https://visualstudio.microsoft.com/license-terms/ | BUILD_TIME_ONLY | NO — not distributed |
 
@@ -41,7 +41,7 @@ distributed as identified above. WiX is not used by this NSIS-only artifact.
 
 ## Cargo inventory method and result
 
-- Lockfile: `src-tauri/Cargo.lock` at source commit `2200704a8b4a7dfe521cda0e42e15cd202ef48cb`.
+- Lockfile: `src-tauri/Cargo.lock` at source commit `d0a1ee18b32cc2b456376ed55b44c70b712a79d5`.
 - Lockfile package entries: 450, including the first-party application package.
 - Active third-party packages for `x86_64-pc-windows-msvc`: 264.
 - Linked third-party packages: 222.

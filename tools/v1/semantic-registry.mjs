@@ -50,8 +50,8 @@ const help = (jaLabel, enLabel, jaWhat, enWhat, jaExample, enExample, jaCaution,
       en: "Review this together with fields in the same chapter and the listed tuning symptoms.",
     },
     usedAt: {
-      ja: "Builderの入力・Validation・Previewと、Character JSON/YAMLの生成で使われます。",
-      en: "Used by Builder input, validation, preview, and Character JSON/YAML generation.",
+      ja: "Builderの入力・Validation・出力タブ（character.yaml・Character.json）と、Character JSON/YAMLの生成で使われます。",
+      en: "Used by Builder input, validation, the output tabs (character.yaml, Character.json), and Character JSON/YAML generation.",
     },
     persistence: {
       ja: "Save/Export時は表示されたCanonical pathへ保存され、再読込時も同じpathから復元されます。",

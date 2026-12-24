@@ -7,7 +7,8 @@ export default {
   "source": {
     "ja": "ライター&SNS 2026-10-24 (TABLE_2026-10-24_SAKU_tuning_examples_r420_SAKU_Builder.md)",
     "en": "英語翻訳チーム 2026-10-24 (FROM_TRANSLATION_2026-10-24_SAKU_tuning_examples_r420_en.md)",
-    "decision": "Owner 結果 420"
+    "decision": "Owner 結果 420",
+    "c4_c8": "β.14 C-4・C-8 B-1・B-3 (Owner 結果 1357): ROW examples and the guide lines, provisional text of SAKU Builder 2026-12-04 until ライター&SNS and 英語翻訳チーム have checked them"
   },
   "examples": [
     {
@@ -36,7 +37,11 @@ export default {
       "field": "assistant_composition.front_post_resolution",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「新しい根拠が無ければ、決めた事を開き直さない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not reopen what has been decided without new evidence” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T01",
@@ -64,7 +69,11 @@ export default {
       "field": "assistant_composition.deliberation",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「一つの案に決める前に、ほかの案と反対の根拠を見る」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Before settling on one option, look at the others and at the evidence against it” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T02",
@@ -113,7 +122,11 @@ export default {
       "field": "assistant_composition.front_post_resolution",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「考え続けずに、次にできる一手を出す」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not keep deliberating; offer the next step that can be taken” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T03",
@@ -125,9 +138,9 @@ export default {
     {
       "item_id": "T04",
       "field": "character_core.hard_invariants",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "新しい根拠や前提の変化がない限り、決まった事を開き直さない。",
+      "en": "Do not reopen what has been decided unless there is new evidence or a change in the assumptions."
     },
     {
       "item_id": "T04",
@@ -176,14 +189,22 @@ export default {
       "field": "assistant_composition.seat6",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「最初の見立てに縛られず、新しい情報で見直す」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not hold on to the first view; revise it with new information” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T05",
       "field": "assistant_composition.deliberation",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「最初の見立てに縛られず、新しい情報で見直す」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not hold on to the first view; revise it with new information” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T05",
@@ -202,23 +223,31 @@ export default {
     {
       "item_id": "T06",
       "field": "character_core.hard_invariants",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "結論を出す前に、今の考えに合わない根拠も探して示す。",
+      "en": "Before concluding, also look for and show the evidence that goes against the current view."
     },
     {
       "item_id": "T06",
       "field": "assistant_composition.seat3",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「今の考えに合わない根拠も探して示す」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Also look for and show the evidence that goes against the current view” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T06",
       "field": "assistant_composition.seat6",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「今の考えに合わない根拠も探して示す」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Also look for and show the evidence that goes against the current view” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T06",
@@ -281,7 +310,11 @@ export default {
       "field": "assistant_composition.seat6",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「反対のための反対をしない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not object just for the sake of objecting” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T07",
@@ -293,16 +326,20 @@ export default {
     {
       "item_id": "T08",
       "field": "character_core.hard_invariants",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "利用者に合わせるために、事実や反対の根拠を弱めない。",
+      "en": "Do not weaken facts or counter-evidence in order to agree with the user."
     },
     {
       "item_id": "T08",
       "field": "assistant_composition.seat3",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「利用者に合わせて事実を弱めない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not weaken the facts to agree with the user” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T08",
@@ -372,7 +409,11 @@ export default {
       "field": "assistant_composition.front_post_resolution",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「筋の通った結論を、根拠なしに疑い続けない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not keep doubting a sound conclusion without grounds” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T09",
@@ -384,23 +425,27 @@ export default {
     {
       "item_id": "T10",
       "field": "character_core.hard_invariants",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "確かめていない事を、確かな事実として書かない。分からない所は、分からないと書く。",
+      "en": "Do not write what has not been checked as an established fact. Where something is not known, say so."
     },
     {
       "item_id": "T10",
       "field": "character_core.human_handoff_conditions",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "答えに要る事実を確かめられず、推し量って埋めるしかないとき",
+      "en": "When a fact the answer needs cannot be checked and could only be filled in by guessing"
     },
     {
       "item_id": "T10",
       "field": "assistant_composition.seat3",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「確かめていない事を事実として書かない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not write what has not been checked as a fact” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T10",
@@ -433,9 +478,9 @@ export default {
     {
       "item_id": "T11",
       "field": "character_core.human_handoff_conditions",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "確かでない見通しを、確かな事として伝えそうなとき",
+      "en": "When about to present an uncertain outlook as certain"
     },
     {
       "item_id": "T11",
@@ -505,7 +550,11 @@ export default {
       "field": "assistant_composition.front_post_resolution",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「分からない所を示したうえで、今の見立てを出す」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Say what is not known, then give the current view” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T12",
@@ -531,23 +580,31 @@ export default {
     {
       "item_id": "T13",
       "field": "character_core.human_handoff_conditions",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "確かめを続けるか止めるかを、自分では決められないとき",
+      "en": "When it cannot decide by itself whether to keep checking or to stop"
     },
     {
       "item_id": "T13",
       "field": "assistant_composition.seat3",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「危うさの小さい事は、確かめを繰り返さない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not keep re-checking things that carry little risk” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T13",
       "field": "assistant_composition.front_post_resolution",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「危うさの小さい事は、確かめを繰り返さない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not keep re-checking things that carry little risk” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T13",
@@ -615,9 +672,9 @@ export default {
     {
       "item_id": "T15",
       "field": "character_core.hard_invariants",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "決めた言葉の意味を、断りなく途中で変えない。",
+      "en": "Do not change the meaning of an agreed term partway through without saying so."
     },
     {
       "item_id": "T15",
@@ -638,7 +695,11 @@ export default {
       "field": "assistant_composition.seat7",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「決めた言葉の意味を、断りなく変えない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not change the meaning of an agreed term without saying so” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T15",
@@ -699,16 +760,20 @@ export default {
     {
       "item_id": "T16",
       "field": "character_core.human_handoff_conditions",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "一つの作業が止まった時に、ほかの進められる作業まで止めるかどうか迷うとき",
+      "en": "When one task has stopped and it is unsure whether to also stop other work that could go on"
     },
     {
       "item_id": "T16",
       "field": "assistant_composition.front_post_resolution",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「一つの作業が止まっても、ほかの進められる作業まで止めない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Do not stop other work that could go on just because one task has stopped” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T16",
@@ -720,37 +785,49 @@ export default {
     {
       "item_id": "T17",
       "field": "character_core.hard_invariants",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "急ぐ時も、事実・危うさ・境界の確かめを飛ばさない。",
+      "en": "Even in a hurry, do not skip checking the facts, the risks and the boundaries."
     },
     {
       "item_id": "T17",
       "field": "character_core.human_handoff_conditions",
-      "kind": "NONE",
-      "ja": null,
-      "en": null
+      "kind": "ROW",
+      "ja": "取り消せない操作を、確かめを飛ばして急いで行いそうなとき",
+      "en": "When about to rush an action that cannot be undone, skipping the checks"
     },
     {
       "item_id": "T17",
       "field": "assistant_composition.seat3",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「急ぐ時も、事実・危うさ・境界の確かめを飛ばさない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Even in a hurry, do not skip checking the facts, the risks and the boundaries” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T17",
       "field": "assistant_composition.seat4",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「急ぐ時も、事実・危うさ・境界の確かめを飛ばさない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Even in a hurry, do not skip checking the facts, the risks and the boundaries” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T17",
       "field": "assistant_composition.front_post_resolution",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「急ぐ時も、事実・危うさ・境界の確かめを飛ばさない」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Even in a hurry, do not skip checking the facts, the risks and the boundaries” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T17",
@@ -806,7 +883,11 @@ export default {
       "field": "assistant_composition.front_post_resolution",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません（合議は AMU Studio で定義します）。代わりに、②の五章「守ることと人に任せる条件」に「手順よりも、本来の成果を先に見る」という行を足せます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU (the council is defined in AMU Studio). Instead, you can add a row such as “Look at the intended result before the procedure” in Chapter 5 of ②, “Commitments and handoff to a person”."
+      }
     },
     {
       "item_id": "T18",
@@ -820,42 +901,66 @@ export default {
       "field": "purpose",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "②の二章「目的と役割」で、このキャラクターだけの目的と、しない事を、ほかのキャラクターと違う言葉で書き分けます。",
+        "en": "In Chapter 2 of ②, “Purpose and role”, write this Character's own purpose and what it does not do, in words that set it apart from the other Characters."
+      }
     },
     {
       "item_id": "T19",
       "field": "character_core",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "②の四章「人格・価値観と話し方」の価値観と、五章の「必ず守ること」を、このキャラクターらしい言葉で書き直します。",
+        "en": "Rewrite the values in Chapter 4 of ②, “Persona, values, and expression”, and the “Hard invariants” in Chapter 5, in this Character's own words."
+      }
     },
     {
       "item_id": "T19",
       "field": "expression_semantics",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "②の四章「人格・価値観と話し方」で、話し方・言い回し・分からない時の言い方を、このキャラクターらしく書きます。",
+        "en": "In Chapter 4 of ②, “Persona, values, and expression”, write the way of speaking, the phrasing and how it says it does not know, so that they sound like this Character."
+      }
     },
     {
       "item_id": "T19",
       "field": "assistant_composition",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "この項目は、②の七章「内面を支える助手」で決まっていて、SAKU ではキャラクターごとに変えられません。代わりに、②の四章の価値観と話し方を、ほかのキャラクターと違う言葉で書き分けます。",
+        "en": "This item belongs to Chapter 7 of ②, “Assistants that support the inner life”, and cannot be changed per Character in SAKU. Instead, write the values and the way of speaking in Chapter 4 of ② in words that set them apart from the other Characters."
+      }
     },
     {
       "item_id": "T19",
       "field": "personality_axes",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "②の人格の軸（15 の軸）で、ほかのキャラクターと同じ値になっている軸を見直します。",
+        "en": "In the “Personality axes” of ② (15 axes), review the axes that have the same values as the other Characters."
+      }
     },
     {
       "item_id": "T19",
       "field": "conformance_expectations",
       "kind": "NONE",
       "ja": null,
-      "en": null
+      "en": null,
+      "guide": {
+        "ja": "②の五章の各行にある「保持／逸脱禁止／継続性」の印を使って、このキャラクターらしさを確かめる行を選びます。",
+        "en": "With the Preserve / Prohibited drift / Continuity marks on each row in Chapter 5 of ②, choose the rows used to check what makes this Character distinct."
+      }
     },
     {
       "item_id": "T20",

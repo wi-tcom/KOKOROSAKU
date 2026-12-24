@@ -227,6 +227,7 @@ const EN = new Map(Object.entries({
   "表示できるCharacterがまだありません。":"There are no Characters to display yet.","Packageを読み込むか、Characterを作成してください。":"Import a Package or create a Character.",
   "Package / import状態":"Package / import status","Packageファイルをドロップして読み込む":"Drop a Package file to import it",
   "最初にWorkspaceを選択または作成してください。":"Select or create a Workspace first.",
+  "サンプルを入れるWorkspaceを選ぶか、新しく作ってください。選ぶと、続けてサンプルを読み込みます。":"Choose a Workspace for the samples, or create a new one. Once you choose one, the samples are loaded next.",
   "この画面はbrowser previewです。Workspace選択とnative Package importはSAKUアプリで利用できます。":"This is a browser preview. Workspace selection and native Package import are available in the SAKU app.",
   "結果確認はPhase 1では準備中です。":"Review Results is coming soon in Phase 1.",
   "作成物とimport済みPackageの保存場所です。Install / Config / Logs / Cacheとは分離します。":"Stores authored work and imported Packages separately from Install / Config / Logs / Cache.",

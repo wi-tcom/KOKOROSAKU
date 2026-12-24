@@ -27,7 +27,7 @@
 //      the same shapes
 //
 // Optional corpora: SAKU_LOCATOR_CORPUS (directory; default
-// ../../ClaudeCode/codex-handoff-20260911) and SAKU_PACK_FIXTURES (default
+// ../saku-locator-corpus) and SAKU_PACK_FIXTURES (default
 // ../KOKOROAMU-STUDIO/tests/adapters-character-package/fixtures). Absent
 // corpora are reported as SKIPPED, never as PASS.
 import assert from "node:assert/strict";
@@ -199,7 +199,7 @@ function* docsUnder(dir, { zips = true } = {}) {
 }
 
 // ── C'. false positives: sibling corpora ────────────────────────────────────
-const CORPUS = process.env.SAKU_LOCATOR_CORPUS || path.resolve(ROOT, "../../ClaudeCode/codex-handoff-20260911");
+const CORPUS = process.env.SAKU_LOCATOR_CORPUS || path.resolve(ROOT, "../saku-locator-corpus");
 const PACKS = process.env.SAKU_PACK_FIXTURES || path.resolve(ROOT, "../KOKOROAMU-STUDIO/tests/adapters-character-package/fixtures");
 const CORPUS_PARTS = [
   ["catalog64-unified-v1", "catalog64-unified-v1"],
